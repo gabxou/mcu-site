@@ -24,6 +24,24 @@ Le logo est un anneau de progression : l’arc rouge montre où on en est dans l
 
 Pour refaire les deux images après un changement de dessin, lance `python3 outils/images-logo.py` depuis ce dossier, sur ton Mac.
 
+## Thème de Noël
+
+Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fêtes :
+- de la neige tombe derrière le contenu, sur toutes les pages, et dans l’ouverture animée ;
+- un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête, dans l’ouverture et sur l’icône de l’onglet (`favicon-noel.svg`) ;
+- une guirlande lumineuse pend sous l’en-tête ;
+- la lueur du fond garde son rouge, prend des reflets dorés et un peu de vert sapin en bas à gauche ;
+- l’accueil affiche « Joyeuses fêtes » au-dessus du titre ;
+- la barre de la page Avancée devient un sucre d’orge.
+
+Il s’éteint tout seul le 2 janvier à minuit, à l’heure de chaque visiteur : tu n’as rien à faire.
+
+Pour comparer, ajoute `?noel=0` à l’adresse (https://mcuclassement.fr/?noel=0) : tu vois le site sans le thème. `?noel=1` le montre, quelle que soit la date.
+
+Pour le reprendre un autre hiver, change les deux dates du petit script tout en haut de `index.html`, juste après la ligne de l’icône. Les mois y sont comptés à partir de 0 : `new Date(2026,10,26)` veut dire le 26 novembre 2026, et `new Date(2027,0,2)` le 2 janvier 2027.
+
+Les personnes qui ont réglé leur appareil pour réduire les animations voient la neige et la guirlande immobiles.
+
 ## Ajouter des images
 
 - Affiches des films et des séries : `images/<identifiant>.<format>`, par exemple `images/im1.webp`.

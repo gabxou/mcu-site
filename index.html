@@ -8,6 +8,11 @@
 <script>try{if(sessionStorage.getItem('marathon.intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
 <meta name="theme-color" content="#141418">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+/* Thème de Noël : du 26 novembre 2026 au 1er janvier 2027 inclus, à l’heure du visiteur. Il s’éteint tout seul le 2 janvier.
+   ?noel=1 ou ?noel=0 dans l’adresse le montre ou le cache, quelle que soit la date. Pour un autre hiver, change les deux dates. */
+try{(function(){var f=/[?&]noel=([01])/.exec(location.search),t=Date.now(),on=f?f[1]==='1':t>=new Date(2026,10,26).getTime()&&t<new Date(2027,0,2).getTime();if(on){document.documentElement.classList.add('noel');document.querySelector('link[rel="icon"]').href='favicon-noel.svg'}})()}catch(e){}
+</script>
 <link rel="canonical" href="https://mcuclassement.fr/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -502,6 +507,45 @@ textarea:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){#toast{bottom:calc(var(--dockh) + 76px + env(safe-area-inset-bottom,0px))}}
 
+/* ---------- Thème de Noël ---------- */
+/* Du 26 novembre 2026 au 1er janvier 2027 inclus : classe noel sur <html>, posée par le petit script du <head>.
+   Neige derrière le contenu, bonnet sur l’anneau du logo, guirlande sous l’en-tête, lueur rouge et verte,
+   « Joyeuses fêtes » sur l’accueil, barre d’Avancée en sucre d’orge. Hors de ces dates, le site reste tel quel. */
+.neige,.hat,.fetes{display:none}
+.noel{
+  --snow1:radial-gradient(circle at 23px 41px,#fff 1px,transparent 1.8px),radial-gradient(circle at 97px 12px,#fff .8px,transparent 1.6px),radial-gradient(circle at 151px 88px,#fff 1.1px,transparent 1.9px),radial-gradient(circle at 229px 57px,#fff .9px,transparent 1.7px),radial-gradient(circle at 61px 163px,#fff .9px,transparent 1.7px),radial-gradient(circle at 187px 201px,#fff 1.2px,transparent 2px),radial-gradient(circle at 262px 149px,#fff .8px,transparent 1.6px),radial-gradient(circle at 119px 251px,#fff 1px,transparent 1.8px),radial-gradient(circle at 17px 276px,#fff .8px,transparent 1.6px),radial-gradient(circle at 243px 284px,#fff 1.1px,transparent 1.9px);
+  --snow2:radial-gradient(circle at 61px 77px,#fff 1.2px,transparent 2.8px),radial-gradient(circle at 233px 29px,#fff 1px,transparent 2.3px),radial-gradient(circle at 391px 131px,#fff 1.3px,transparent 3px),radial-gradient(circle at 149px 229px,#fff 1.1px,transparent 2.5px),radial-gradient(circle at 317px 303px,#fff 1.2px,transparent 2.8px),radial-gradient(circle at 29px 371px,#fff 1px,transparent 2.3px),radial-gradient(circle at 421px 397px,#fff 1px,transparent 2.4px);
+}
+/* La lueur : le rouge reste, les reflets passent à l’or, et un vert sapin monte du coin en bas à gauche. */
+.noel .glow{background:
+  radial-gradient(72vw 1.6vh at 52% 33.5%,rgba(255,214,140,.17),transparent 70%),
+  radial-gradient(50vw 1vh at 61% 36.5%,rgba(255,214,140,.1),transparent 70%),
+  radial-gradient(120vw 16vh at 58% 29%,rgba(222,30,44,.26),transparent 75%),
+  radial-gradient(120vw 85vh at 0% 104%,rgba(22,160,96,.4) 0%,rgba(20,146,88,.29) 16%,rgba(18,128,78,.19) 32%,rgba(16,112,68,.11) 48%,rgba(14,96,58,.055) 64%,rgba(12,84,50,.02) 78%,transparent 90%),
+  radial-gradient(160vw 90vh at 60% 27%,var(--glowa) 0%,rgba(200,18,32,.44) 10%,rgba(198,18,32,.34) 20%,rgba(192,16,30,.25) 30%,rgba(184,16,30,.18) 40%,rgba(176,14,28,.12) 50%,rgba(166,14,26,.07) 60%,rgba(156,12,24,.04) 70%,rgba(150,12,24,.016) 80%,transparent 92%)}
+/* La neige : deux couches de flocons qui tombent à des vitesses différentes, derrière le contenu. Seule la position bouge. */
+.noel .neige{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+.noel .neige::before,.noel .neige::after,.noel #intro::before,.noel #intro::after{content:"";position:absolute;left:-40px;right:-40px;bottom:0;z-index:-1;pointer-events:none;will-change:transform}
+.noel .neige::before,.noel #intro::before{top:-307px;background-image:var(--snow1);background-size:283px 307px;opacity:.55;animation:fall1 19s linear infinite}
+.noel .neige::after,.noel #intro::after{top:-421px;background-image:var(--snow2);background-size:457px 421px;opacity:.8;animation:fall2 12s linear infinite}
+@keyframes fall1{to{transform:translateY(307px)}}
+@keyframes fall2{to{transform:translateY(421px)}}
+@keyframes sway{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+/* La guirlande : le fil et les ampoules (::after), et un halo qui scintille sur une ampoule sur deux (::before). */
+.noel .bar::before,.noel .bar::after{content:"";position:absolute;left:30px;right:30px;top:calc(100% - 3px);height:20px;pointer-events:none;background-size:140px 20px;background-repeat:round no-repeat}
+.noel .bar::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='20' viewBox='0 0 140 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='a'%3E%3Cstop offset='0' stop-color='%23ff3b47' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23ff3b47' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b'%3E%3Cstop offset='0' stop-color='%23ffc53d' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23ffc53d' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='c'%3E%3Cstop offset='0' stop-color='%233ddc84' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%233ddc84' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='d'%3E%3Cstop offset='0' stop-color='%236cc4ff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%236cc4ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 1.5Q17.5 9 35 1.5Q52.5 9 70 1.5Q87.5 9 105 1.5Q122.5 9 140 1.5' fill='none' stroke='%23fff' stroke-opacity='.35'/%3E%3Ccircle cx='17.5' cy='10.6' r='7.5' fill='url(%23a)'/%3E%3Ccircle cx='52.5' cy='10.6' r='7.5' fill='url(%23b)'/%3E%3Ccircle cx='87.5' cy='10.6' r='7.5' fill='url(%23c)'/%3E%3Ccircle cx='122.5' cy='10.6' r='7.5' fill='url(%23d)'/%3E%3Cg fill='%234a4a52'%3E%3Crect x='16.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='51.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='86.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='121.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3C/g%3E%3Cellipse cx='17.5' cy='10.6' rx='2.4' ry='3.4' fill='%23ff3b47'/%3E%3Cellipse cx='52.5' cy='10.6' rx='2.4' ry='3.4' fill='%23ffc53d'/%3E%3Cellipse cx='87.5' cy='10.6' rx='2.4' ry='3.4' fill='%233ddc84'/%3E%3Cellipse cx='122.5' cy='10.6' rx='2.4' ry='3.4' fill='%236cc4ff'/%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Cellipse cx='16.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='51.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='86.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='121.7' cy='9.3' rx='.6' ry='1.1'/%3E%3C/g%3E%3C/svg%3E")}
+.noel .bar::before{background-image:radial-gradient(circle at 12.5% 53%,rgba(255,59,71,.75),transparent 9px),radial-gradient(circle at 62.5% 53%,rgba(61,220,132,.65),transparent 9px);animation:twinkle 1.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:1}}
+/* Le bonnet, posé sur l’anneau du logo ; dans l’ouverture, il tombe quand le point jaune apparaît. */
+.noel .hat{display:inline}
+.noel .ring,.noel .intro-ring{overflow:visible}
+.noel #intro .hat{opacity:0;transform-box:fill-box;transform-origin:20% 100%}
+.noel #intro.go .hat{animation:hatDrop .5s cubic-bezier(.2,.8,.3,1.25) .85s both}
+@keyframes hatDrop{from{opacity:0;transform:translateY(-9px) rotate(-16deg)}to{opacity:1;transform:none}}
+.noel .fetes{display:inline-flex;align-items:center;gap:8px;margin:0 0 clamp(14px,2vw,22px);padding:.36em .95em .36em .72em;border-radius:999px;border:1px solid rgba(255,197,61,.36);background:rgba(255,197,61,.08);color:var(--gold);font-size:.92rem;font-weight:700;font-stretch:104%}
+.fetes svg{width:17px;height:17px;flex:none}
+.noel .meter i{background:repeating-linear-gradient(-45deg,#E0202F 0 7px,#F6F6F7 7px 14px)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .lift:hover .cover,.lift:hover .mono,.tile:hover .cover{transform:none}
@@ -515,11 +559,13 @@ textarea:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
       <circle class="track" cx="16" cy="16" r="11" fill="none" stroke-width="5"/>
       <circle class="arc" cx="16" cy="16" r="11" fill="none" stroke="#E0202F" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 16 16)"/>
       <circle class="dot" cx="16" cy="16" r="3.2" fill="#FFC53D"/>
+      <g class="hat"><g transform="translate(17.2 5.4) rotate(11)"><path d="M-8-1C-7.5-8-3-13.5 3.5-14C8-14.3 11-11.5 12-8L9.6-7.4C8.6-9.6 7.3-10.2 6.2-9.6C6.4-6 7.4-3.5 8-1Z" fill="#E0202F"/><rect x="-9.5" y="-2.6" width="19" height="5.2" rx="2.6" fill="#F6F6F7"/><circle cx="11.2" cy="-7.4" r="2.7" fill="#F6F6F7"/></g></g>
     </svg>
   </div>
   <div class="intro-bars" id="intro-bars"></div>
 </div>
 <div class="glow" aria-hidden="true"></div>
+<div class="neige" aria-hidden="true"></div>
 
 <header class="bar">
   <a class="brand" href="#films" aria-label="MCU, retour aux films">
@@ -528,6 +574,7 @@ textarea:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
       <circle cx="16" cy="16" r="11" fill="none" stroke="rgba(255,255,255,.17)" stroke-width="5"/>
       <circle id="ring-p" cx="16" cy="16" r="11" fill="none" stroke="#E0202F" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 16 16)"/>
       <circle cx="16" cy="16" r="3.2" fill="#FFC53D"/>
+      <g class="hat"><g transform="translate(17.2 5.4) rotate(11)"><path d="M-8-1C-7.5-8-3-13.5 3.5-14C8-14.3 11-11.5 12-8L9.6-7.4C8.6-9.6 7.3-10.2 6.2-9.6C6.4-6 7.4-3.5 8-1Z" fill="#E0202F"/><rect x="-9.5" y="-2.6" width="19" height="5.2" rx="2.6" fill="#F6F6F7"/><circle cx="11.2" cy="-7.4" r="2.7" fill="#F6F6F7"/></g></g>
     </svg>
     <span class="brand-n">MCU</span>
   </a>
@@ -545,6 +592,7 @@ textarea:focus-visible{outline:2px solid var(--tx);outline-offset:1px}
   <section class="view wrap" id="v-films">
     <div class="hero">
       <div class="hero-copy">
+        <p class="fetes"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.3L12 6.5l2.4-2.2M9.6 19.7L12 17.5l2.4 2.2M4.6 10.5l3.1-.9-.7-3.2M19.4 13.5l-3.1.9.7 3.2M4.6 13.5l3.1.9-.7 3.2M19.4 10.5l-3.1-.9.7-3.2"/></g></svg>Joyeuses fêtes</p>
         <h1>Marvel<br>Cinematic<br>Universe</h1>
       </div>
       <div class="nextup" id="nextup"></div>

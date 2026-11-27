@@ -297,6 +297,23 @@ main{overflow-x:clip}
 .av-film{display:inline;margin-top:3px;padding:0;border:0;background:none;color:var(--tx);font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .av-film:hover,.av-film:focus-visible{text-decoration-color:currentColor}
 .av-more{margin-top:18px}
+.av-filters{margin-bottom:18px}
+.av-lbl{display:inline-flex;align-items:center;gap:8px;color:var(--tx2);font-size:.9rem;font-weight:650}
+/* Par personne : un en-tête (initiales, pseudo, chiffres), puis ses avis en rangée qui défile jusqu’aux bords. */
+.avp{margin-top:clamp(20px,2.8vw,30px)}
+.avp-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avp-h .av{width:40px;height:40px;font-size:.8rem}
+.avp-id{flex:1;min-width:0}
+.avp-n{font-size:1.1rem;font-weight:750;font-stretch:108%;letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere}
+.avp-m{margin-top:2px;color:var(--tx3);font-size:.86rem}
+.avc{flex:none;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;width:min(300px,78vw);padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;text-align:left;cursor:pointer}
+.avc:hover{border-color:var(--line2)}
+.feed-s > .avc{scroll-snap-align:start}
+.avc .cover{border-radius:8px}
+.avc-b{display:grid;gap:5px;min-width:0}
+.avc-t{font-weight:750;font-stretch:92%;line-height:1.15;overflow-wrap:anywhere}
+.avc-s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--tx3);font-size:.8rem}
+.avc-c{color:var(--tx2);font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 /* Pages d’information et pied de site */
 #v-cgu .ph h1{font-size:clamp(1.7rem,4.6vw,3.2rem);line-height:1}
 .legal{display:grid;gap:24px;max-width:72ch;color:var(--tx2)}
@@ -1647,7 +1664,7 @@ function coverHTML(x, o){
   return `<span class="cover${art ? ' has-art' : ''}${isOut(x) ? '' : ' is-soon'}" style="--c1:${c1};--c2:${c2};--fs:${fit(label)}">`
     + (art ? artImg(art) : '')
     + (o.num === false ? '' : `<span class="cover-n">${pad(n)}</span>`)
-    + (isSeen(x.id) ? `<span class="cover-seen">${ICON.check}</span>` : '')
+    + (o.seen !== false && isSeen(x.id) ? `<span class="cover-seen">${ICON.check}</span>` : '')
     + (art ? '' : (x.fr && !mini ? `<span class="cover-fr">${h(x.fr)}</span>` : '') + `<span class="cover-t">${h(label)}</span>`)
     + `</span>`;
 }
@@ -1953,8 +1970,9 @@ function renderAccount(){
    Les règles ne laissent chacun lire que le sien : rien dans le code ne dit qui gère le site.
    Les avis viennent de reviews, que tout inscrit peut déjà lire, par pages de 50 : les règles refusent
    une liste de plus de 60 documents. Lus une fois à l’ouverture de la page, puis sur « Actualiser ». */
-const AV = {state:'idle', docs:[], at:0, only:'tous', q:'', who:'', n:100};
-function resetAvis(){ Object.assign(AV, {state:'idle', docs:[], at:0, who:'', n:100}); }
+/* mode : 'gens' (une rangée par personne, l’ordre choisi dans sort) ou 'tous' (une seule liste, du plus récent au plus ancien). */
+const AV = {state:'idle', docs:[], at:0, mode:'gens', sort:'recent', only:'tous', q:'', who:'', n:100, np:20};
+function resetAvis(){ Object.assign(AV, {state:'idle', docs:[], at:0, who:'', n:100, np:20}); }
 function ensureStaff(){
   const u = FB.user;
   if (!u || !FB.fs || S.staffUid === u.uid) return;
@@ -2007,7 +2025,7 @@ function renderAvis(){
   else if (!a.user) msg = 'Cette page est réservée au compte qui gère le site. <a href="#compte">Se connecter</a>';
   else if (S.staff === null) msg = 'Vérification de ton accès…';
   else if (!S.staff) msg = 'Cette page est réservée au compte qui gère le site.';
-  $('#avis-lede').textContent = msg ? '' : 'Réservé à ton compte. Les notes et les commentaires de tous les inscrits, du plus récent au plus ancien. Les visiteurs sans compte gardent leurs notes sur leur appareil : elles n’apparaissent pas ici.';
+  $('#avis-lede').textContent = msg ? '' : 'Réservé à ton compte. Les notes et les commentaires de tous les inscrits. Les visiteurs sans compte gardent leurs notes sur leur appareil : elles n’apparaissent pas ici.';
   if (msg){ setHTML(el, `<p class="muted">${msg}</p>`, 'msg'); return; }
   if (AV.state === 'idle') loadAvis();
   setHTML(el, '<div id="av-stats"></div><div id="av-tools"></div><div id="av-list"></div>', 'staff');
@@ -2026,19 +2044,78 @@ function renderAvis(){
   const opts = people.map(o => ({k:o.k, name:avisName(o.d) + (o.k === S.me.key ? ' (toi)' : ''), n:Object.values(o.d.films).filter(r => r.r > 0 || r.c).length}))
     .sort((p, q) => p.name.localeCompare(q.name, 'fr', {numeric:true, sensitivity:'base'}));
   if (AV.who && !opts.some(o => o.k === AV.who)) AV.who = '';
+  /* Par personne : l’ordre des rangées se choisit dans « Ranger par ». */
+  const sortSel = AV.mode !== 'gens' ? '' : `<label class="av-lbl">Ranger par<select class="av-sel" id="avis-sort">`
+    + [['recent', 'Activité récente'], ['nb', 'Nombre d’avis'], ['nom', 'Pseudo, de A à Z'], ['note', 'Note moyenne']]
+      .map(([v, l]) => `<option value="${v}"${AV.sort === v ? ' selected' : ''}>${l}</option>`).join('') + `</select></label>`;
   setHTML($('#av-tools'), `<div class="av-bar"><div class="av-tools">`
+    + `<div class="seg2" role="group" aria-label="Présentation des avis"><button data-act="avis-mode" data-v="gens" aria-pressed="${AV.mode === 'gens'}">Par personne</button><button data-act="avis-mode" data-v="tous" aria-pressed="${AV.mode === 'tous'}">Tous les avis</button></div>`
+    + sortSel + `</div>`
+    + `<div class="av-tools"><span class="av-up" role="status">${up}</span><button class="btn sm" data-act="avis-reload"${AV.state === 'loading' ? ' disabled' : ''}>Actualiser</button></div></div>`
+    + `<div class="av-tools av-filters">`
     + `<div class="seg2" role="group" aria-label="Avis affichés"><button data-act="avis-only" data-v="tous" aria-pressed="${AV.only === 'tous'}">Tous</button><button data-act="avis-only" data-v="com" aria-pressed="${AV.only === 'com'}">Avec commentaire</button></div>`
     + `<select class="av-sel" id="avis-who" aria-label="Avis d’une seule personne"><option value="">Tout le monde</option>`
     + opts.map(o => `<option value="${h(o.k)}"${AV.who === o.k ? ' selected' : ''}>${h(o.name)} · ${o.n} avis</option>`).join('') + `</select>`
     + `<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`
-    + `<input id="avis-q" type="search" placeholder="Un pseudo, un film" aria-label="Chercher un pseudo ou un film" autocomplete="off" value="${h(AV.q)}"></label></div>`
-    + `<div class="av-tools"><span class="av-up" role="status">${up}</span><button class="btn sm" data-act="avis-reload"${AV.state === 'loading' ? ' disabled' : ''}>Actualiser</button></div></div>`, 'tools');
+    + `<input id="avis-q" type="search" placeholder="Un pseudo, un film" aria-label="Chercher un pseudo ou un film" autocomplete="off" value="${h(AV.q)}"></label></div>`, 'tools');
   paintAvisList();
 }
 function paintAvisList(){
   const box = $('#av-list');
   if (!box || S.staff !== true) return;
   if (AV.state !== 'ok' && !AV.docs.length){ setHTML(box, '', 'list'); return; }
+  setHTML(box, AV.mode === 'gens' ? avisPeopleHTML() : avisListHTML(), 'list');
+}
+/* Par personne : une rangée d’avis par inscrit, qui défile sur le côté comme les rangées de films de l’accueil.
+   La recherche garde toute la rangée si elle trouve le pseudo, sinon seulement les titres qui correspondent. */
+function avisPeople(){
+  const q = norm(AV.q.trim()), out = [];
+  for (const o of AV.docs){
+    const all = Object.keys(o.d.films).map(id => ({id, r:o.d.films[id]})).filter(e => e.r.r > 0 || e.r.c);
+    if (!all.length || (AV.who && o.k !== AV.who)) continue;
+    const name = avisName(o.d);
+    let items = AV.only === 'com' ? all.filter(e => e.r.c) : all;
+    if (q && !norm(name).includes(q)) items = items.filter(e => { const x = byId.get(e.id); return norm(`${x.t} ${x.fr || ''}`).includes(q); });
+    if (!items.length) continue;
+    const rated = all.filter(e => e.r.r > 0);
+    out.push({k:o.k, name, items:items.sort((a, b) => b.r.t - a.r.t), n:all.length,
+      mean: rated.length ? rated.reduce((s, e) => s + e.r.r, 0) / rated.length : 0,
+      last: Math.max(...all.map(e => e.r.t))});
+  }
+  const byName = (a, b) => a.name.localeCompare(b.name, 'fr', {numeric:true, sensitivity:'base'});
+  const cmp = {
+    recent: (a, b) => b.last - a.last,
+    nb: (a, b) => b.n - a.n || b.last - a.last,
+    nom: byName,
+    note: (a, b) => b.mean - a.mean || b.n - a.n
+  }[AV.sort] || ((a, b) => b.last - a.last);
+  return out.sort(cmp);
+}
+function avisCardHTML(e){
+  const x = byId.get(e.id);
+  return `<button class="avc" data-act="open" data-ctx="${x.k === 'film' ? 'films' : 'all'}" data-id="${x.id}">`
+    + `<span class="avc-p">${coverHTML(x, {mini:true, num:false, seen:false})}</span>`
+    + `<span class="avc-b"><span class="avc-t">${h(x.t)}</span>`
+    + `<span class="avc-s">${e.r.r > 0 ? starsHTML(e.r.r) : ''}<span>${ago(e.r.t)}</span></span>`
+    + (e.r.c ? `<span class="avc-c">${h(e.r.c)}</span>` : '') + `</span></button>`;
+}
+function avisPeopleHTML(){
+  const ppl = avisPeople(), shown = ppl.slice(0, AV.np), rest = ppl.length - shown.length;
+  if (!ppl.length) return `<p class="empty">${AV.docs.length ? 'Aucun avis ne correspond.' : 'Personne n’a encore donné d’avis.'}</p>`;
+  const total = ppl.reduce((s, p) => s + p.items.length, 0), more = Math.min(rest, 20);
+  return `<p class="av-n">${ppl.length} personne${ppl.length > 1 ? 's' : ''}, ${total} avis</p>`
+    + shown.map(p => {
+        const last = ago(p.last);
+        return `<section class="avp"><div class="avp-h"><span class="av ini" aria-hidden="true">${h(initials(p.name))}</span><div class="avp-id">`
+          + `<h3 class="avp-n">${h(p.name)}${p.k === S.me.key ? ' (toi)' : ''}</h3>`
+          + `<p class="avp-m">${p.n} avis${p.mean ? ` · moyenne ${fmtR(p.mean)} / 5` : ''} · dernier avis ${/^\d/.test(last) ? 'le ' + last : last}</p></div>`
+          + `<button class="linkb" data-act="avis-read" data-v="${h(p.k)}">Tout lire</button></div>`
+          + `<div class="feed-s avp-s">${p.items.map(avisCardHTML).join('')}</div></section>`;
+      }).join('')
+    + (rest > 0 ? `<button class="btn sm av-more" data-act="avis-more-ppl">Afficher ${more} personne${more > 1 ? 's' : ''} de plus</button>` : '');
+}
+/* Tous les avis : une seule liste, du plus récent au plus ancien, avec les commentaires en entier. */
+function avisListHTML(){
   const q = norm(AV.q.trim());
   let list = avisItems();
   if (AV.only === 'com') list = list.filter(o => o.r.c);
@@ -2046,7 +2123,7 @@ function paintAvisList(){
   if (q) list = list.filter(o => { const x = byId.get(o.id); return norm(`${avisName(o)} ${x.t} ${x.fr || ''}`).includes(q); });
   const shown = list.slice(0, AV.n), rest = list.length - shown.length;
   const when = t => t ? new Date(t).toLocaleString('fr-FR', {dateStyle:'long', timeStyle:'short'}) : '';
-  setHTML(box, !list.length
+  return !list.length
     ? `<p class="empty">${AV.docs.length ? 'Aucun avis ne correspond.' : 'Personne n’a encore donné d’avis.'}</p>`
     : `<p class="av-n">${list.length} avis${list.length > shown.length ? `, les ${shown.length} plus récents affichés` : ''}</p><ul class="gr av-list">`
       + shown.map(o => {
@@ -2056,7 +2133,7 @@ function paintAvisList(){
             + `<button class="av-film" data-act="open" data-ctx="${x.k === 'film' ? 'films' : 'all'}" data-id="${x.id}">${h(x.t)}</button>`
             + (o.r.c ? `<p class="gr-c">${h(o.r.c)}</p>` : '') + `</div></li>`;
         }).join('') + `</ul>`
-      + (rest > 0 ? `<button class="btn sm av-more" data-act="avis-more">Afficher ${Math.min(rest, 100)} avis de plus</button>` : ''), 'list');
+      + (rest > 0 ? `<button class="btn sm av-more" data-act="avis-more">Afficher ${Math.min(rest, 100)} avis de plus</button>` : '');
 }
 function renderFilms(){
   const rel = FILMS.filter(isOut);
@@ -2669,6 +2746,28 @@ const ACT = {
     const b = $('#av-list .av-more');
     if (b) b.focus();
   },
+  'avis-more-ppl'(){
+    AV.np += 20;
+    paintAvisList();
+    const b = $('#av-list .av-more');
+    if (b) b.focus();
+  },
+  /* Par personne ou tous les avis : le choix « Ranger par » n’apparaît que par personne, la barre est redessinée. */
+  'avis-mode'(el){
+    AV.mode = el.dataset.v; AV.n = 100; AV.np = 20;
+    /* Revenir à « Par personne » remontre tout le monde, même après « Tout lire ». */
+    if (AV.mode === 'gens') AV.who = '';
+    renderAvis();
+    const b = $(`#av-tools [data-act="avis-mode"][data-v="${AV.mode}"]`);
+    if (b) b.focus();
+  },
+  /* « Tout lire » : tous les avis d’une personne, en liste, avec les commentaires en entier. */
+  'avis-read'(el){
+    AV.mode = 'tous'; AV.who = el.dataset.v; AV.q = ''; AV.n = 100;
+    renderAvis();
+    const t = $('#av-tools');
+    if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - 90));
+  },
   'avis-reload'(){ if (AV.state !== 'loading'){ AV.state = 'idle'; renderAvis(); } },
   'contact-new'(){
     CT.sent = false;
@@ -2967,7 +3066,10 @@ document.addEventListener('keydown', e => {
 });
 $('#char-q').addEventListener('input', e => { S.charQ = e.target.value; renderChars(); });
 document.addEventListener('input', e => { if (e.target.id === 'avis-q'){ AV.q = e.target.value; AV.n = 100; paintAvisList(); } });
-document.addEventListener('change', e => { if (e.target.id === 'avis-who'){ AV.who = e.target.value; AV.n = 100; paintAvisList(); } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'avis-who'){ AV.who = e.target.value; AV.n = 100; AV.np = 20; paintAvisList(); }
+  if (e.target.id === 'avis-sort'){ AV.sort = e.target.value; AV.np = 20; paintAvisList(); }
+});
 
 function restoreBackup(o){
   if (!o || typeof o !== 'object' || o.app !== 'mcuclassement' || !o.r){ toast('Ce fichier n’est pas une sauvegarde du site.'); return; }

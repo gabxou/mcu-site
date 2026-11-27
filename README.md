@@ -160,11 +160,14 @@ Tu es responsable des commentaires que les inscrits publient.
 
 ### Voir tous les avis (page réservée)
 
-La page « Tous les avis », https://mcuclassement.fr/#avis, montre les notes et les commentaires de tous les inscrits, du plus récent au plus ancien :
+La page « Tous les avis », https://mcuclassement.fr/#avis, montre les notes et les commentaires de tous les inscrits :
 - en haut, le nombre de personnes, de notes et de commentaires, et la note moyenne ;
-- un bouton pour ne garder que les avis avec commentaire ;
-- un menu pour ne voir qu’une personne, et une recherche par pseudo ou par film ;
-- un clic sur un titre ouvre sa fiche ; « Actualiser » relit les avis.
+- **Par personne** (au départ) : chaque inscrit a son en-tête (pseudo, nombre d’avis, moyenne, dernier avis), puis ses avis en rangée, à faire défiler sur le côté ;
+- **Ranger par** choisit l’ordre des personnes : activité récente, nombre d’avis, pseudo de A à Z, ou note moyenne ;
+- **Tout lire**, à côté d’une personne, montre tous ses avis en liste, avec les commentaires en entier ;
+- **Tous les avis** : une seule liste, du plus récent au plus ancien ;
+- un bouton pour ne garder que les avis avec commentaire, un menu pour ne voir qu’une personne, et une recherche par pseudo ou par film ;
+- un clic sur un avis ouvre la fiche du film ; « Actualiser » relit les avis.
 
 Elle ne s’ouvre que pour ton compte. Le site le reconnaît grâce à un « badge » que tu ranges toi-même dans la base : un document `admins/<ton identifiant>`. Ni ton e-mail ni ton identifiant ne sont écrits dans le code du site, qui est public. Les autres inscrits ne peuvent ni lire ce badge, ni s’en fabriquer un.
 

@@ -30,7 +30,7 @@ Dans `index.html`, de haut en bas : jetons CSS (`:root`), styles, balisage des p
 | `loadLocal`, `saveLocal`, `commit`, `pump`, `subscribe`, `boot` | **Toute la persistance** passe par là |
 | `FB`, `enterAccount`, `leaveAccount`, `listenAccount`, `applyMine`, `applyOthers`, `onAuth`, `startFirebase` | Comptes Firebase : connexion, synchronisation, avis des inscrits |
 | `FIREBASE`, `SIGNIN`, `FB_SDK`, `FEED_MAX`, `CONTACT` | Réglages du site, regroupés juste avant `renderContact` |
-| `AV`, `ensureStaff`, `loadAvis`, `renderAvis`, `paintAvisList` | Page « Tous les avis », réservée au compte qui gère le site (après `renderAccount`) |
+| `AV`, `ensureStaff`, `loadAvis`, `renderAvis`, `paintAvisList`, `avisPeople` | Page « Tous les avis », réservée au compte qui gère le site (après `renderAccount`) |
 | `render*`, `*HTML` | Un rendu par page ; `render()` redessine la page active |
 | `ACT` | Gestionnaire de clics, par attribut `data-act` |
 | `runIntro` | Ouverture animée (anneau + barres), une fois par session |
@@ -93,10 +93,11 @@ Projet : `mcuclassement`, créé par le propriétaire le 18 novembre 2026 (conne
   - Le compte qui gère le site a un document `admins/{uid}` (champ `role: "admin"`), que le propriétaire crée à la main dans la console. Les règles ne laissent lire à chacun que le sien, et le site ne peut pas en écrire. `ensureStaff` le lit une fois par compte, seulement quand la page Compte ou `#avis` est ouverte, et règle `S.staff` (`null` pendant la vérification). Si les règles ne sont pas publiées, la lecture est refusée et la page reste fermée.
   - N'écris jamais l'e-mail ni l'uid du propriétaire dans le code ou dans les règles : le dépôt est public, l'éditeur est anonyme, et le badge suffit.
   - `S.staff` n'a rien à voir avec `S.admin`, qui sert dans Claude (formulaire des coordonnées de contact) : ne les mélange pas, `S.admin` ferait écrire `site/contact`, que les règles refusent.
+  - Présentation (`AV.mode`) : « Par personne » (`'gens'`, au départ, demandé par le propriétaire le 27 novembre 2026) donne une section par inscrit, avec ses avis en rangée qui défile (`.feed-s`, cartes `.avc`), dans l'ordre de « Ranger par » (`AV.sort` : `recent`, `nb`, `nom`, `note`) ; « Tous les avis » (`'tous'`) donne une seule liste, commentaires en entier. « Tout lire » passe à la liste, filtrée sur la personne ; revenir à « Par personne » remontre tout le monde. Les cartes passent `seen:false` à `coverHTML` : la coche « vu » serait celle du propriétaire, pas celle de l'auteur de l'avis.
   - `loadAvis` lit `reviews` par pages de 50 (`getDocs`, `orderBy('t', 'desc')`, `startAfter`), avec les droits de tout inscrit : les règles refusent toujours une liste de plus de 60 documents. Une lecture à l'ouverture de la page, puis sur « Actualiser » ; rien n'est écouté en continu. Un avis, c'est une note ou un commentaire ; « vu » seul ne compte pas.
   - À la déconnexion, `resetAvis` vide la mémoire : rien ne reste affiché sur un appareil partagé.
   - Lecture seule pour l'instant. Retirer un commentaire depuis cette page demanderait d'autres règles (écriture du propriétaire dans les documents des autres) : demande-lui d'abord.
-  - État le 27 novembre 2026 : le code est prêt et essayé avec le faux SDK ; le propriétaire doit encore publier les nouvelles règles et créer son document `admins` (README, « Voir tous les avis »).
+  - En service depuis le 27 novembre 2026 : à la demande du propriétaire et avec son accord, les nouvelles règles ont été publiées depuis la console (navigateur intégré, compte Google du site) et son document `admins` créé pour son compte sur le site. Il a vérifié lui-même que « Gestion du site » et la page s'ouvrent. Sans compte, `admins` et `reviews` répondent toujours 403.
 
 Reste hors du code, à la charge du propriétaire : republier `firestore.rules` quand le fichier change, garder `mcuclassement.fr` dans les domaines autorisés, créer ou retirer son document `admins/{uid}`, et modérer les commentaires. La marche à suivre est dans le README, « Comptes des visiteurs ».
 

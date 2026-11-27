@@ -221,7 +221,7 @@ Rien n’est public à cette étape.
 2. Connecte-toi : dans la barre de menus, **GitHub Desktop**, **Settings**, onglet **Accounts**, **Sign Into GitHub.com**, puis **Continue With Browser**. Connecte-toi dans le navigateur, puis reviens dans l’application.
 3. Garde ton e-mail privé : sur github.com, ta photo de profil, **Settings**, **Emails**, coche **Keep my email addresses private**. GitHub te donne alors une adresse en `@users.noreply.github.com`.
 4. Dans GitHub Desktop : **GitHub Desktop**, **Settings**, **Git**. « Name » : ton pseudo. « Email » : l’adresse en `@users.noreply.github.com`. Puis **Save**. Sinon ton adresse apparaîtrait dans l’historique du dépôt, lisible par tous le jour où il deviendra public.
-5. **File**, **Add Local Repository…**, **Choose…**, sélectionne le dossier `mcu-site` du Bureau, puis **Add Repository**.
+5. **File**, **Add Local Repository…**, **Choose…**, sélectionne le dossier `mcu-site` de ton dossier personnel (celui qui porte ton nom, avec la maison dans la barre latérale du Finder), puis **Add Repository**. Ne range ce dossier ni sur le Bureau ni dans Documents : quand ils sont synchronisés avec iCloud, iCloud retire des fichiers de l’historique et les envois échouent.
 6. Les fichiers apparaissent dans la liste des changements. En bas à gauche, écris un résumé, par exemple « Version initiale », puis clique sur **Commit to main**.
 7. Clique sur **Publish repository**. Laisse **Keep this code private** coché, puis **Publish Repository**. Le dépôt existe sur GitHub, mais toi seul le vois.
 

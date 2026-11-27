@@ -17,6 +17,8 @@ Variantes par l'adresse :
 Reglages d'essai, dans la console du navigateur :
     localStorage.setItem('__fake.opts', JSON.stringify({offline:true}))
     cles : delay, boot, offline, denyWrite, denyRead, quota, popup ('closed', 'blocked', 'off' ou un e-mail), recent
+    admin : true = le compte connecte gere le site, comme avec un document admins/{uid} cree dans la console ;
+            il voit la page Tous les avis, http://localhost:8002/#avis
 Journal des appels : JSON.parse(localStorage.getItem('__fake.log'))
 
 Formulaire de contact : il est branche sur un faux Formspree, ici meme. Rien ne part vers le vrai service.

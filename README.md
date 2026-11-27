@@ -158,6 +158,28 @@ Tu es responsable des commentaires que les inscrits publient.
 - **Fermer un compte** : dans Authentication, désactive ou supprime l’utilisateur. Supprime aussi ses deux documents, `reviews/…` et `tiers/…` : ils portent le même identifiant que lui.
 - **Signalements** : ils arrivent par le formulaire de la page Contact, dans la boîte liée à ton compte Formspree.
 
+### Voir tous les avis (page réservée)
+
+La page « Tous les avis », https://mcuclassement.fr/#avis, montre les notes et les commentaires de tous les inscrits, du plus récent au plus ancien :
+- en haut, le nombre de personnes, de notes et de commentaires, et la note moyenne ;
+- un bouton pour ne garder que les avis avec commentaire ;
+- un menu pour ne voir qu’une personne, et une recherche par pseudo ou par film ;
+- un clic sur un titre ouvre sa fiche ; « Actualiser » relit les avis.
+
+Elle ne s’ouvre que pour ton compte. Le site le reconnaît grâce à un « badge » que tu ranges toi-même dans la base : un document `admins/<ton identifiant>`. Ni ton e-mail ni ton identifiant ne sont écrits dans le code du site, qui est public. Les autres inscrits ne peuvent ni lire ce badge, ni s’en fabriquer un.
+
+À faire une seule fois, dans la console Firebase :
+1. **Les règles.** **Databases & Storage**, puis **Firestore**, onglet **Rules** : remplace tout par le contenu du fichier `firestore.rules` de ce dossier, puis clique sur **Publish**.
+2. **Ton identifiant.** **Security**, puis **Authentication**, onglet **Users** : sur la ligne de ton compte, celle de ton e-mail, copie la valeur de la colonne **User UID**. C’est une suite d’une trentaine de lettres et de chiffres.
+3. **Le badge.** Firestore, onglet **Data** : clique sur **+ Start collection**. Collection ID : `admins`, puis **Next**. Document ID : colle ton identifiant. Ajoute un champ : nom `role`, type `string`, valeur `admin`. Puis **Save**.
+4. Sur le site, connecte-toi avec ce compte. Si la page était déjà ouverte, recharge-la. La page Compte affiche alors « Gestion du site », avec le bouton « Voir tous les avis ».
+
+À savoir :
+- les notes des visiteurs sans compte restent sur leur appareil : personne ne peut les voir, pas même toi ;
+- les autres inscrits voient déjà ces avis, par morceaux (les derniers avis de l’accueil, les fiches des films) : c’est ce qui a été choisi pour les comptes. La page te les montre tous au même endroit ;
+- chaque ouverture de la page lit un document par inscrit : avec quelques centaines d’inscrits, on reste très loin de la limite gratuite de 50 000 lectures par jour ;
+- pour retirer ton badge, supprime le document `admins/…` dans la console.
+
 ### Connexion avec Google
 
 Le bouton « Continuer avec Google » est allumé depuis le 19 novembre 2026, avec l’adresse du site comme adresse d’assistance.

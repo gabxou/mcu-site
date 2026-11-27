@@ -6,7 +6,7 @@ Le projet est né dans Claude (chat), comme page hébergée « artefact ». Il a
 
 ## Structure
 
-- `index.html` : tout le site, en un seul fichier (HTML + CSS + JS sans bibliothèque, sans build). Environ 3 050 lignes.
+- `index.html` : tout le site, en un seul fichier (HTML + CSS + JS sans bibliothèque, sans build). Environ 3 200 lignes.
 - `firestore.rules` : règles de sécurité de la base des comptes. Elles ne sont pas déployées toutes seules : le propriétaire les colle dans la console Firebase. Si tu changes la forme des documents ou `FEED_MAX`, change-les aussi, et dis-lui de les republier.
 - `tests/serveur-essai.py` et `tests/faux-firebase/` : serveur d'essai et faux SDK Firebase (voir **Tester**).
 - `images/` : affiches des titres (`images/<id>.<ext>`). `images/personnages/` : portraits (`images/personnages/<id>.<ext>`). Deux dossiers parce que `wanda`, `vision` et `groot` sont à la fois un titre et un personnage. `NOMS-DES-FICHIERS.csv` donne le dossier et l'identifiant de chaque image possible. Les affiches sont en JPEG 480 × 720, environ 100 Ko chacune : à l'écran, une affiche fait au plus 186 px de large. Pour en réduire une : `sips -Z 720 -s format jpeg -s formatOptions 80 --matchTo '/System/Library/ColorSync/Profiles/sRGB Profile.icc' <source> --out images/<id>.jpg`.
@@ -30,11 +30,12 @@ Dans `index.html`, de haut en bas : jetons CSS (`:root`), styles, balisage des p
 | `loadLocal`, `saveLocal`, `commit`, `pump`, `subscribe`, `boot` | **Toute la persistance** passe par là |
 | `FB`, `enterAccount`, `leaveAccount`, `listenAccount`, `applyMine`, `applyOthers`, `onAuth`, `startFirebase` | Comptes Firebase : connexion, synchronisation, avis des inscrits |
 | `FIREBASE`, `SIGNIN`, `FB_SDK`, `FEED_MAX`, `CONTACT` | Réglages du site, regroupés juste avant `renderContact` |
+| `AV`, `ensureStaff`, `loadAvis`, `renderAvis`, `paintAvisList` | Page « Tous les avis », réservée au compte qui gère le site (après `renderAccount`) |
 | `render*`, `*HTML` | Un rendu par page ; `render()` redessine la page active |
 | `ACT` | Gestionnaire de clics, par attribut `data-act` |
 | `runIntro` | Ouverture animée (anneau + barres), une fois par session |
 
-Pages (routage par `location.hash`) : `#films` (onglet « Accueil »), `#tout` (onglet « Chronologie »), `#classement`, `#personnages`, `#avancee`, `#compte`, `#cgu`, `#contact`. Les onglets ont été renommés le 18 novembre 2026 (ils s'appelaient « Films » et « Films + séries ») ; les adresses n'ont pas changé.
+Pages (routage par `location.hash`) : `#films` (onglet « Accueil »), `#tout` (onglet « Chronologie »), `#classement`, `#personnages`, `#avancee`, `#compte`, `#cgu`, `#contact`, et `#avis` (« Tous les avis », sans onglet, réservée au compte qui gère le site : voir **Comptes**). Les onglets ont été renommés le 18 novembre 2026 (ils s'appelaient « Films » et « Films + séries ») ; les adresses n'ont pas changé.
 
 Retours d'amis appliqués le même jour :
 - Dans une fiche, la note s'enregistre au clic sur les étoiles (message « Note enregistrée ») ; le commentaire est marqué facultatif et a son propre bouton.
@@ -88,8 +89,16 @@ Projet : `mcuclassement`, créé par le propriétaire le 18 novembre 2026 (conne
 - **Suppression de compte** : nouvelle preuve d'identité, puis suppression des deux documents, puis du compte (`auth-delete`).
 - **Page Compte** : `setHTML` ne redessine un bloc que si son contenu change, et jamais pendant une saisie ; les messages et l'état des boutons passent par `paintAuth`, sans toucher aux champs.
 - Le nom Google n'est jamais repris comme pseudo : le pseudo est public, la personne le choisit. L'e-mail n'est jamais écrit dans Firestore.
+- **Page « Tous les avis »** (`#avis`), demandée par le propriétaire le 27 novembre 2026 : les notes et les commentaires de tous les inscrits, pour son compte seulement.
+  - Le compte qui gère le site a un document `admins/{uid}` (champ `role: "admin"`), que le propriétaire crée à la main dans la console. Les règles ne laissent lire à chacun que le sien, et le site ne peut pas en écrire. `ensureStaff` le lit une fois par compte, seulement quand la page Compte ou `#avis` est ouverte, et règle `S.staff` (`null` pendant la vérification). Si les règles ne sont pas publiées, la lecture est refusée et la page reste fermée.
+  - N'écris jamais l'e-mail ni l'uid du propriétaire dans le code ou dans les règles : le dépôt est public, l'éditeur est anonyme, et le badge suffit.
+  - `S.staff` n'a rien à voir avec `S.admin`, qui sert dans Claude (formulaire des coordonnées de contact) : ne les mélange pas, `S.admin` ferait écrire `site/contact`, que les règles refusent.
+  - `loadAvis` lit `reviews` par pages de 50 (`getDocs`, `orderBy('t', 'desc')`, `startAfter`), avec les droits de tout inscrit : les règles refusent toujours une liste de plus de 60 documents. Une lecture à l'ouverture de la page, puis sur « Actualiser » ; rien n'est écouté en continu. Un avis, c'est une note ou un commentaire ; « vu » seul ne compte pas.
+  - À la déconnexion, `resetAvis` vide la mémoire : rien ne reste affiché sur un appareil partagé.
+  - Lecture seule pour l'instant. Retirer un commentaire depuis cette page demanderait d'autres règles (écriture du propriétaire dans les documents des autres) : demande-lui d'abord.
+  - État le 27 novembre 2026 : le code est prêt et essayé avec le faux SDK ; le propriétaire doit encore publier les nouvelles règles et créer son document `admins` (README, « Voir tous les avis »).
 
-Reste hors du code, à la charge du propriétaire : republier `firestore.rules` quand le fichier change, garder `mcuclassement.fr` dans les domaines autorisés, et modérer les commentaires. La marche à suivre est dans le README, « Comptes des visiteurs ».
+Reste hors du code, à la charge du propriétaire : republier `firestore.rules` quand le fichier change, garder `mcuclassement.fr` dans les domaines autorisés, créer ou retirer son document `admins/{uid}`, et modérer les commentaires. La marche à suivre est dans le README, « Comptes des visiteurs ».
 
 ## État et suite
 
@@ -129,4 +138,4 @@ Pas de build, pas de dépendances : `python3 -m http.server` dans le dossier, pu
 
 En local, la console affiche une erreur 404 par image absente : c'est l'essai nom par nom, normal sans `liste.json` transformé. Pour tester les images, crée des fichiers factices (jamais d'image Marvel ou Disney) et **supprime-les avant de publier**. Vide `marathon.art` dans `localStorage` pour forcer une nouvelle recherche.
 
-**Comptes** : `python3 tests/serveur-essai.py`, puis `http://localhost:8002`. Ce serveur sert le site avec une fausse configuration et remplace le SDK par `tests/faux-firebase/` : faux comptes et fausse base dans le `localStorage` du navigateur, aucun réseau. Le faux SDK reprend la latence, `fromCache` / `hasPendingWrites`, la fusion de `setDoc` et des règles équivalentes à `firestore.rules`. Les pannes se règlent dans `localStorage['__fake.opts']` (`offline`, `denyWrite`, `quota`, `popup`…), et `?apple=1` ou `?nosdk=1` dans l'adresse changent de variante ; le détail est en tête de `tests/serveur-essai.py`. Si tu changes `firestore.rules`, change aussi `allowRead` / `allowWrite` du faux SDK. Le formulaire de contact y est branché sur un faux Formspree : `/__fake/formspree/last` montre les messages reçus, `/__fake/formspree/mode/500` simule une panne (`/mode/0` pour revenir), et `?contact=0` montre la page sans formulaire actif. N'utilise que des identifiants inventés : ne saisis jamais un vrai mot de passe, et ne crée pas de compte sur le vrai service à la place du propriétaire.
+**Comptes** : `python3 tests/serveur-essai.py`, puis `http://localhost:8002`. Ce serveur sert le site avec une fausse configuration et remplace le SDK par `tests/faux-firebase/` : faux comptes et fausse base dans le `localStorage` du navigateur, aucun réseau. Le faux SDK reprend la latence, `fromCache` / `hasPendingWrites`, la fusion de `setDoc` et des règles équivalentes à `firestore.rules`. Les pannes se règlent dans `localStorage['__fake.opts']` (`offline`, `denyWrite`, `quota`, `popup`…), `admin: true` fait du compte connecté celui qui gère le site (page `#avis`), et `?apple=1` ou `?nosdk=1` dans l'adresse changent de variante ; le détail est en tête de `tests/serveur-essai.py`. Si tu changes `firestore.rules`, change aussi `allowRead` / `allowWrite` du faux SDK. Le formulaire de contact y est branché sur un faux Formspree : `/__fake/formspree/last` montre les messages reçus, `/__fake/formspree/mode/500` simule une panne (`/mode/0` pour revenir), et `?contact=0` montre la page sans formulaire actif. N'utilise que des identifiants inventés : ne saisis jamais un vrai mot de passe, et ne crée pas de compte sur le vrai service à la place du propriétaire.

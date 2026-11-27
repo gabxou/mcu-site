@@ -5,6 +5,7 @@ rules_version = '2';
 //
 //   reviews/{uid} : les notes et les commentaires d'une personne
 //   tiers/{uid}   : sa tier list
+//   admins/{uid}  : le compte qui gère le site, créé à la main dans la console
 //
 // Toute personne connectée peut lire les documents des inscrits.
 // Chacun n'écrit et n'efface que le sien. Les visiteurs sans compte ne lisent rien.
@@ -50,6 +51,13 @@ service cloud.firestore {
         && request.resource.data.rows.keys().hasOnly(['S', 'A', 'B', 'C', 'D'])
         && nickOk(request.resource.data);
       allow delete: if isOwner(uid);
+    }
+
+    // Le compte qui gère le site a un document admins/{son uid}, créé à la main dans la console.
+    // Il ouvre la page « Tous les avis ». Chacun ne peut lire que le sien : la liste reste secrète,
+    // et le site ne peut ni en créer, ni en modifier, ni en effacer.
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
     }
   }
 }

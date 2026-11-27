@@ -2,7 +2,8 @@
    Il reprend l’API modulaire utilisée par le site, la compensation de latence (le listener est
    prévenu avant l’accusé du serveur), les métadonnées fromCache / hasPendingWrites, la fusion de
    setDoc(..., {merge:true}) et des règles équivalentes à firestore.rules.
-   Réglages d’essai dans localStorage['__fake.opts'] : delay, offline, denyWrite, denyRead, quota. */
+   Réglages d’essai dans localStorage['__fake.opts'] : delay, offline, denyWrite, denyRead, quota,
+   et admin : true = le compte connecté gère le site (comme un document admins/{uid} créé dans la console). */
 import { __uid, __opts } from './firebase-auth.js';
 
 const LS = localStorage, KEY = '__fake.db';
@@ -47,6 +48,16 @@ function querySnap(q, db, cache){
   if (q.order){
     const f = q.order.f, sign = q.order.dir === 'desc' ? -1 : 1;
     rows = rows.filter(r => r.d[f] !== undefined).sort((x, y) => (x.d[f] - y.d[f]) * sign);
+  }
+  /* startAfter : après un document reçu (comme le site le fait pour lire page par page), ou après une valeur du champ trié. */
+  if (q.after != null){
+    const a = q.after, f = q.order && q.order.f, desc = q.order && q.order.dir === 'desc';
+    const i = a && typeof a.exists === 'function' ? rows.findIndex(r => r.p.endsWith('/' + a.id)) : -1;
+    if (i >= 0) rows = rows.slice(i + 1);
+    else if (f){
+      const v = a && typeof a.data === 'function' ? (a.data() || {})[f] : a;
+      rows = rows.filter(r => desc ? r.d[f] < v : r.d[f] > v);
+    }
   }
   if (q.limit != null) rows = rows.slice(0, q.limit);
   const docs = rows.map(r => docSnap(r.p, r.d, cache));
@@ -97,10 +108,11 @@ export function doc(db, ...segs){ const path = segs.join('/'); return {type:'doc
 export function collection(db, name){ return {type:'collection', path:name}; }
 export function orderBy(f, dir){ return {k:'orderBy', f, dir:dir || 'asc'}; }
 export function limit(n){ return {k:'limit', n}; }
+export function startAfter(v){ return {k:'startAfter', v}; }
 export function query(coll, ...cs){ return {type:'query', path:coll.path, cs}; }
 function norm(t){
-  const q = {coll:t.path, order:null, limit:null};
-  for (const c of (t.cs || [])){ if (c.k === 'orderBy') q.order = c; if (c.k === 'limit') q.limit = c.n; }
+  const q = {coll:t.path, order:null, limit:null, after:null};
+  for (const c of (t.cs || [])){ if (c.k === 'orderBy') q.order = c; if (c.k === 'limit') q.limit = c.n; if (c.k === 'startAfter') q.after = c.v; }
   return q;
 }
 
@@ -164,5 +176,21 @@ export function deleteDoc(ref){
 export async function getDoc(ref){
   await lag();
   if (!__uid()) throw fail('permission-denied');
+  /* admins/{uid} : chacun ne lit que le sien, comme dans firestore.rules. */
+  const [coll, id] = ref.path.split('/');
+  if (coll === 'admins'){
+    if (id !== __uid()) throw fail('permission-denied');
+    if (!online()) throw fail('unavailable');
+    return docSnap(ref.path, view()[ref.path] || (__opts().admin ? {role:'admin'} : null), false);
+  }
   return docSnap(ref.path, view()[ref.path], !online());
+}
+/* Lecture unique d’une liste (page Tous les avis) : mêmes règles que onSnapshot, hors ligne refusée. */
+export async function getDocs(target){
+  await lag();
+  if (!online()) throw fail('unavailable');
+  const q = norm(target), no = allowRead({q});
+  if (no){ log('get-refused', {path:q.coll, code:no}); throw fail(no); }
+  log('get', {path:q.coll, limit:q.limit, after:!!q.after});
+  return querySnap(q, view(), false);
 }

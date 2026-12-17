@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCU</title>
 <meta name="description" content="Tous les films Marvel dans l’ordre chronologique, à noter et à classer.">
-<script>try{if(sessionStorage.getItem('marathon.intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+<script>/* L’ouverture se joue une fois par onglet ; ?intro=1 dans l’adresse la rejoue. */try{if(!/[?&]intro=1/.test(location.search)&&sessionStorage.getItem('marathon.intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
 <meta name="theme-color" content="#070A09">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
@@ -50,7 +50,7 @@ try{(function(){var f=/[?&]noel=([01])/.exec(location.search),t=Date.now(),on=f?
   --sh2:0 2px 8px rgba(0,0,0,.35),0 30px 80px -28px rgba(0,0,0,.95);
   --raise:inset 0 1px 0 rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.55);
   --ease:cubic-bezier(.2,.8,.2,1);
-  --barh:52px; --dockh:62px; --tw:92px;
+  --barh:54px; --bartop:12px; --dockh:64px; --tw:92px;
   --maxw:1240px; --gut:max(22px,4.6vw);
   --edge:calc(max(0px,(100vw - var(--maxw))/2) + var(--gut));
   --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z'/%3E%3C/svg%3E");
@@ -63,7 +63,7 @@ try{(function(){var f=/[?&]noel=([01])/.exec(location.search),t=Date.now(),on=f?
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
-html{height:100%;scroll-padding-top:calc(var(--barh) + 12px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+html{height:100%;scroll-padding-top:calc(var(--barh) + var(--bartop) + 16px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.016em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body.is-locked{overflow:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -84,40 +84,49 @@ main{overflow-x:clip}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
 
 /* ---------- Barre du haut ---------- */
-/* Une barre fine sur toute la largeur, en verre sombre : le logo à gauche, les pages au centre, le compte à droite. */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:var(--barh);padding:0 max(var(--gut),calc((100% - var(--maxw))/2 + var(--gut)));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
-.brand{grid-column:1;justify-self:start;display:flex;align-items:center;gap:9px;height:40px;margin-left:-6px;padding:0 6px;text-decoration:none;border-radius:999px}
-.ring{width:25px;height:25px;flex:none}
-.brand-n{font-family:var(--display);font-size:1.2rem;font-weight:900;font-stretch:70%;letter-spacing:.01em}
-.tabs{grid-column:2;display:flex;align-items:center;gap:clamp(6px,2.2vw,34px)}
-.tabs a{position:relative;display:flex;align-items:center;height:var(--barh);padding:0 4px;text-decoration:none;color:var(--tx2);font-size:.82rem;letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
-.tabs a:hover,.tabs a.is-on{color:var(--tx)}
-.tabs a.is-on::after{content:"";position:absolute;left:4px;right:4px;bottom:12px;height:2px;border-radius:2px;background:var(--accent)}
-.me{grid-column:3;justify-self:end;display:flex;align-items:center;gap:9px;height:36px;margin-right:-4px;padding:0 4px 0 12px;border-radius:999px;font-size:.82rem;color:var(--tx2);text-decoration:none;min-width:0;transition:background .2s,color .2s}
-.me:hover,.me.is-on{color:var(--tx);background:rgba(255,255,255,.08)}
+/* Une pastille de verre sombre qui flotte au-dessus du site, à la demande du propriétaire : le logo à gauche, les pages
+   au centre, le compte à droite. Sur téléphone, elle garde les pages qui ne sont pas dans la barre du bas. */
+.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bartop));z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,2vw,24px);width:calc(min(var(--maxw),100%) - 2*var(--gut) + 28px);height:var(--barh);margin:var(--bartop) auto 0;padding:0 7px 0 6px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:0 18px 46px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
+.brand{grid-column:1;justify-self:start;display:flex;align-items:center;gap:9px;height:40px;padding:0 10px 0 8px;text-decoration:none;border-radius:999px}
+.ring{width:26px;height:26px;flex:none}
+.brand-n{font-family:var(--display);font-size:1.24rem;font-weight:900;font-stretch:70%;letter-spacing:.01em}
+.tabs{grid-column:2;display:flex;align-items:center;gap:2px}
+.tabs a{display:flex;align-items:center;height:38px;padding:0 clamp(10px,1.3vw,16px);text-decoration:none;color:var(--tx2);font-size:.86rem;font-weight:500;letter-spacing:-.01em;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.tabs a:hover{color:var(--tx);background:rgba(255,255,255,.07)}
+.tabs a.is-on{color:var(--accent);font-weight:600;background:var(--accent-s)}
+.me{grid-column:3;justify-self:end;display:flex;align-items:center;gap:9px;height:40px;padding:0 4px 0 12px;border-radius:999px;font-size:.86rem;font-weight:500;color:var(--tx2);text-decoration:none;min-width:0;transition:background .2s,color .2s}
+.me:hover,.me.is-on{color:var(--tx);background:rgba(255,255,255,.09)}
 .me svg{width:20px;height:20px;margin-right:6px}
 .me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14ch}
-@media (max-width:1080px){.me span{display:none}.me{padding:0 4px}.me svg{margin:0 4px}}
+@media (max-width:1080px){.me span{display:none}.me{padding:0 4px}.me svg{margin:0 6px}}
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;background:var(--panel3);box-shadow:0 0 0 1px var(--line2)}
 .av.ini{display:grid;place-items:center;font-size:.7rem;font-weight:700;font-style:normal;color:var(--tx)}
-.me .av{width:28px;height:28px}
+.me .av{width:30px;height:30px}
 
-/* ---------- Barre du bas (téléphone) ---------- */
-/* Barre d’onglets du téléphone : une pastille qui flotte, demandée par le propriétaire. */
-.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none;grid-template-columns:repeat(5,1fr);width:min(440px,calc(100% - 24px));transform:translateX(-50%);padding:6px;border-radius:999px;border:1px solid var(--line2);background:rgba(16,22,19,.8);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:var(--sh2)}
-.dock a{display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;text-decoration:none;color:var(--tx3);font-size:.64rem;font-weight:600;letter-spacing:0;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
-.dock svg{width:22px;height:22px}
-.dock a.is-on{color:var(--tx);background:rgba(255,255,255,.1)}
-.dock a.is-on svg{color:var(--accent)}
+/* ---------- Barre du bas ---------- */
+/* Trois boutons qui flottent en bas de l’écran, sur toutes les tailles, à la demande du propriétaire : Accueil,
+   Classement et Compte. Gris quand on n’est pas sur la page ; en vert, un peu plus grand et plus gras quand on y est. */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(330px,calc(100% - 28px));height:var(--dockh);transform:translateX(-50%);padding:5px;border-radius:999px;border:1px solid var(--line2);background:rgba(14,20,17,.8);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:0 22px 50px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;text-decoration:none;color:var(--tx3);font-size:.68rem;font-weight:500;letter-spacing:0;border-radius:999px;white-space:nowrap;transition:color .25s,background .25s}
+.dock svg{width:22px;height:22px;transition:transform .35s var(--ease)}
+.dock span{transition:transform .35s var(--ease)}
+.dock a:hover{color:var(--tx2)}
+.dock a.is-on{color:var(--accent);font-weight:800;background:var(--accent-s)}
+.dock a.is-on svg{transform:scale(1.2) translateY(-1px)}
+.dock a.is-on span{transform:scale(1.08)}
 @media (max-width:760px){
-  .dock{display:grid}
-  .tabs{display:none}
-  :root{--tw:70px}
-  /* La barre du haut se cache quand on descend (les onglets sont en bas), et revient quand on remonte. */
-  .bar{transition:transform .3s var(--ease)}
-  .bar-away .bar{transform:translateY(calc(-100% - 22px - env(safe-area-inset-top,0px)));pointer-events:none}
-  .tl-h{transition:top .3s var(--ease)}
-  .bar-away .tl-h{top:env(safe-area-inset-top,0px)}
+  :root{--tw:70px;--bartop:10px}
+  /* Sur téléphone, la pastille du haut garde le logo et les trois pages qui ne sont pas en bas. */
+  .bar{grid-template-columns:auto minmax(0,1fr);width:calc(100% - 20px);padding:0 5px 0 2px;gap:4px;transition:transform .35s var(--ease),opacity .35s}
+  .brand{padding:0 8px 0 6px}
+  .tabs{grid-column:2;justify-self:end;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{height:36px;padding:0 clamp(7px,2.3vw,12px);font-size:clamp(.76rem,3.4vw,.86rem)}
+  .tabs a[data-tab="films"],.tabs a[data-tab="classement"],.me{display:none}
+  /* Elle se cache quand on descend, et revient quand on remonte. */
+  .bar-away .bar{transform:translateY(calc(-100% - 2*var(--bartop) - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
+  .tl-h{transition:top .35s var(--ease)}
+  html.bar-away .tl-h{top:calc(env(safe-area-inset-top,0px) + 8px)}
 }
 @media (prefers-reduced-motion:reduce){.bar,.tl-h{transition:none}}
 
@@ -125,6 +134,7 @@ main{overflow-x:clip}
 .eyebrow{font-size:clamp(1rem,1.25vw,1.16rem);font-weight:600;letter-spacing:-.012em;color:var(--accent)}
 .h-sec{font-family:var(--head);font-size:clamp(2rem,4.3vw,3.4rem);line-height:1.07;font-weight:600;letter-spacing:-.034em;text-wrap:balance}
 .h-sec span{color:var(--tx3)}
+.h-sec.sm{font-size:clamp(1.6rem,3.2vw,2.5rem)}
 .h-big{font-family:var(--head);font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:1.04;font-weight:700;letter-spacing:-.042em;text-wrap:balance;overflow-wrap:anywhere}
 .lead{font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.42;letter-spacing:-.018em;color:var(--tx2)}
 /* Lien à la manière d’Apple : vert, suivi d’un chevron. */
@@ -144,6 +154,7 @@ main{overflow-x:clip}
 [data-reveal] .rv:nth-child(2){--d:110ms}
 [data-reveal] .rv:nth-child(3){--d:220ms}
 [data-reveal] .rv:nth-child(4){--d:330ms}
+[data-reveal] .tl-h.rv{transition:opacity 1s var(--ease),transform 1s var(--ease),top .35s var(--ease)}
 
 /* ---------- Boutons, puces ---------- */
 .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:rgba(255,255,255,.1);color:var(--tx);font-weight:500;font-size:1rem;letter-spacing:-.015em;line-height:1.2;padding:.66em 1.35em;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
@@ -222,23 +233,41 @@ main{overflow-x:clip}
 
 /* ---------- Accueil ---------- */
 /* Le haut de page : le titre, deux liens, et un éventail d’affiches centré sur le prochain film à voir. */
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(52px,9vh,118px)}
+.hero{position:relative;z-index:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(26px,5vh,60px)}
 .hero-in{display:flex;flex-direction:column;align-items:center;width:100%}
 .hero-t{font-family:var(--head);font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:1;font-weight:700;letter-spacing:-.05em;text-wrap:balance}
 .hero-cta{margin-top:clamp(20px,2.6vw,30px)}
-/* Les affiches dépassent du bas du haut de page : on en voit les quatre cinquièmes. */
-.fan{--w:clamp(132px,15vw,212px);position:relative;flex:none;width:100%;height:calc(var(--w)*1.2);margin-top:clamp(36px,4.4vw,56px)}
-.fan-c{--k:0;--a:0;position:absolute;left:calc(50% - var(--w)/2);bottom:calc(var(--w)*-.3);width:var(--w);padding:0;border:0;background:none;border-radius:18px;cursor:pointer;transform-origin:50% 140%;transform:translateX(calc(var(--k)*66%)) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5.5deg)) scale(calc(1 - var(--a)*.045));transition:transform .7s var(--ease),opacity .4s}
-.fan-c .cover{border-radius:18px}
+/* La roulette : toutes les affiches sur un arc qui tourne en boucle, centrée au départ sur le prochain film à voir.
+   Le script place chaque affiche (--k : son écart avec le milieu, --a : la valeur absolue) ; seules les plus proches
+   se voient. Les affiches dépassent du bas du haut de page : on en voit les quatre cinquièmes. */
+.fan{--w:clamp(132px,15vw,212px);--vis:3;--sp:66%;position:relative;flex:none;width:100%;height:calc(var(--w)*1.2);margin-top:clamp(40px,4.4vw,58px);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:none}
+.fan.is-grab{cursor:grabbing}
+.fan-c{--k:0;--a:0;position:absolute;left:calc(50% - var(--w)/2);bottom:calc(var(--w)*-.3);width:var(--w);padding:0;border:0;background:none;border-radius:18px;cursor:inherit;transform-origin:50% 140%;transform:translateX(calc(var(--k)*var(--sp))) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5.5deg)) scale(calc(1 - var(--a)*.045));opacity:clamp(0,calc(var(--vis) + .7 - var(--a)),1)}
+.fan-c.is-far{visibility:hidden}
+.fan-c .cover{border-radius:18px;pointer-events:none}
 .fan .cover-n{display:none}
-@media (hover:hover){.fan:hover .fan-c{transform:translateX(calc(var(--k)*76%)) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*6.5deg)) scale(calc(1 - var(--a)*.045))}}
+.fan:focus-visible .fan-c.is-mid .cover{box-shadow:0 0 0 3px var(--accent),0 18px 36px -18px rgba(0,0,0,.95)}
 .rv-on .fan:not(.is-on) .fan-c{opacity:0}
 .fan.is-deal .fan-c{animation:deal 1s var(--ease) backwards;animation-delay:calc(var(--a)*90ms + 140ms)}
 @keyframes deal{from{opacity:0;transform:translateY(46%) scale(.86)}}
+/* Au-dessus de l’affiche du milieu : « À voir ensuite », ou un bouton pour revenir au prochain film. */
+.fan-tag{position:absolute;left:50%;top:0;z-index:200;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 15px;border:0;border-radius:999px;font-size:.8rem;font-weight:650;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 26px -10px rgba(0,0,0,.9);transition:opacity .2s}
+.fan-tag.is-next{background:var(--accent);color:var(--ink)}
+button.fan-tag{border:1px solid var(--line2);background:rgba(20,28,24,.86);color:var(--tx);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+button.fan-tag:hover{background:rgba(36,48,42,.94)}
+.fan-tag svg{width:15px;height:15px}
+.fan.is-moving .fan-tag{opacity:0;pointer-events:none}
+/* Deux flèches rondes, de chaque côté. Sur un écran tactile, on fait glisser. */
+.fan-a{position:absolute;top:calc(var(--w)*.5);z-index:200;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,28,24,.74);color:var(--tx);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 28px -12px rgba(0,0,0,.9);transition:background .2s,transform .2s}
+.fan-a:hover{background:rgba(40,54,47,.92)}
+.fan-a:active{transform:scale(.94)}
+.fan-a svg{width:20px;height:20px}
+.fan-prev{left:max(var(--gut),calc(50% - var(--w)*2.95))}
+.fan-next{right:max(var(--gut),calc(50% - var(--w)*2.95))}
+@media (hover:none){.fan-a{display:none}}
 @media (max-width:640px){
-  .fan{--w:34vw}
-  .fan-c{transform:translateX(calc(var(--k)*58%)) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5deg)) scale(calc(1 - var(--a)*.05))}
-  .fan-c[data-a="3"]{display:none}
+  .fan{--w:34vw;--vis:2;--sp:58%}
+  .fan-c{transform:translateX(calc(var(--k)*var(--sp))) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5deg)) scale(calc(1 - var(--a)*.05))}
 }
 /* Le bandeau incliné qui fait défiler les titres dans l’ordre, à la manière de Ciao Kombucha. À Noël, un bandeau rouge le croise. */
 .ribbons{position:relative;z-index:4;height:0}
@@ -251,17 +280,17 @@ main{overflow-x:clip}
 .rb-t span::after{content:"\2022";display:inline-block;margin:0 .85em;opacity:.55}
 @keyframes marq{to{transform:translateX(-50%)}}
 /* Messages sur le compte, en bandeau centré sous le haut de page. */
-#notice{display:grid;gap:10px;margin-top:clamp(64px,8vw,100px)}
+#notice{display:grid;gap:10px;margin-top:clamp(42px,5vw,62px)}
 #notice:empty{display:none}
 .note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:14px 20px;border-radius:20px;background:var(--panel);color:var(--tx2);font-size:.94rem;text-align:center}
 .note label{color:var(--tx)}
 .note-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .note input{min-width:0;width:15em;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2)}
 /* Les grandes tuiles arrondies, l’une sous l’autre comme sur l’accueil d’Apple : « En salle », puis « À suivre ». */
-.tiles{display:grid;gap:12px;margin:clamp(64px,8vw,100px) clamp(8px,1.1vw,14px) 0}
+.tiles{display:grid;gap:12px;margin:clamp(46px,5.6vw,72px) clamp(8px,1.1vw,14px) 0}
 #notice:not(:empty) + .tiles{margin-top:16px}
 .tile-x{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(26px,2.8vw,36px);background:var(--bg2)}
-.spot{padding:clamp(54px,7vw,92px) 0 0;text-align:center;background:#09120E}
+.spot{padding:clamp(40px,5vw,66px) 0 0;text-align:center;background:#09120E}
 .spot::before{content:"";position:absolute;inset:-12%;z-index:-2;background:var(--art,none) center 30%/cover;filter:blur(64px) saturate(1.5);opacity:.6}
 .spot::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 0%,rgba(63,213,140,.2),transparent 70%),linear-gradient(180deg,rgba(7,10,9,.5),rgba(7,10,9,.82) 62%,rgba(7,10,9,.9))}
 .spot-k{display:inline-flex;align-items:center;gap:10px}
@@ -270,9 +299,9 @@ main{overflow-x:clip}
 .spot .h-big{margin-top:10px}
 .spot .lead{max-width:40ch;margin:14px auto 0}
 .spot .cta{margin-top:26px}
-.spot-p{display:block;width:clamp(170px,19vw,240px);margin:clamp(38px,4.6vw,58px) auto 0;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;transform:translateY(14%)}
+.spot-p{display:block;width:clamp(170px,19vw,240px);margin:clamp(28px,3.4vw,44px) auto 0;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;transform:translateY(14%)}
 .spot-p .cover,.next-p .cover{border-radius:18px}
-.next{padding:clamp(40px,5vw,70px) 0;background:#0A120E}
+.next{padding:clamp(30px,3.6vw,50px) 0;background:#0A120E}
 .next::before{content:"";position:absolute;inset:-25%;z-index:-2;background:var(--art,none) center/cover;filter:blur(70px) saturate(1.6);opacity:.55}
 .next::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,10,9,.94),rgba(7,10,9,.72) 55%,rgba(7,10,9,.5))}
 .next-in{display:grid;grid-template-columns:clamp(140px,16vw,220px) minmax(0,1fr);align-items:center;gap:clamp(26px,4.6vw,68px)}
@@ -289,11 +318,11 @@ main{overflow-x:clip}
   .next .facts{gap:8px 18px}
 }
 /* Les sections ouvertes, sans carte autour : un grand titre en deux tons, puis le contenu. */
-.sec{padding-top:clamp(80px,11vw,150px)}
-.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px;margin-bottom:clamp(26px,3.4vw,44px)}
+.sec{padding-top:clamp(52px,6.6vw,92px)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:clamp(18px,2.4vw,30px)}
 /* « Ton marathon » : le logo en grand, quatre chiffres, puis la frise (une barre par film). */
 .mara{text-align:center}
-.mara-g{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(30px,5.6vw,90px);max-width:1020px;margin:clamp(40px,5vw,70px) auto 0;text-align:left}
+.mara-g{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(30px,5.6vw,90px);max-width:1020px;margin:clamp(26px,3.4vw,46px) auto 0;text-align:left}
 .mara-ring{width:clamp(160px,20vw,250px);aspect-ratio:1}
 .mara-ring svg{display:block;width:100%;height:100%;overflow:visible}
 .ov-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:13}
@@ -305,7 +334,7 @@ main{overflow-x:clip}
 .mara-stats dd.n{margin:4px 0;color:var(--tx);font-family:var(--head);font-size:clamp(2.4rem,4.4vw,3.7rem);line-height:1.04;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(180deg,#FFFFFF 25%,#A6EEC9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .mara-stats dd.n small{margin-left:3px;font-size:.42em;letter-spacing:-.01em;-webkit-text-fill-color:var(--tx3)}
 @media (max-width:720px){.mara-g{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.mara-stats{width:100%}}
-.railwrap{margin-top:clamp(52px,6.4vw,86px);text-align:left}
+.railwrap{margin-top:clamp(30px,4vw,54px);text-align:left}
 .rail{display:flex;align-items:flex-end;gap:10px}
 .rail-era{display:flex;flex-direction:column;gap:9px;min-width:0}
 .rail-segs{display:flex;align-items:flex-end;gap:3px;height:clamp(64px,7vw,100px);padding-bottom:1px;box-shadow:0 1px 0 var(--line2)}
@@ -360,21 +389,20 @@ main{overflow-x:clip}
 .feed-e{display:grid;justify-items:start;gap:14px;max-width:46ch}
 
 /* ---------- Pied de page ---------- */
-.foot{margin-top:clamp(56px,7vw,90px);padding-top:16px;border-top:1px solid var(--line);color:var(--tx3);font-size:.78rem;line-height:1.55}
-.sitefoot{margin-top:clamp(56px,7vw,100px);padding:30px 0 24px;background:var(--bg2);box-shadow:0 -1px 0 var(--line);color:var(--tx3);font-size:.8rem}
+.foot{margin-top:clamp(36px,4.6vw,58px);padding-top:16px;border-top:1px solid var(--line);color:var(--tx3);font-size:.78rem;line-height:1.55}
+.sitefoot{margin-top:clamp(40px,5vw,66px);padding:30px 0 calc(var(--dockh) + 42px + env(safe-area-inset-bottom,0px));background:var(--bg2);box-shadow:0 -1px 0 var(--line);color:var(--tx3);font-size:.8rem}
 .sf-cols{display:flex;flex-wrap:wrap;gap:24px clamp(48px,9vw,130px)}
 .sf-cols div{display:grid;align-content:start;gap:8px}
 .sf-cols h2{margin-bottom:2px;font-size:.8rem;font-weight:600;color:var(--tx)}
 .sf-cols a{color:var(--tx2);text-decoration:none}
 .sf-cols a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 .sf-fine{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
-/* Sur téléphone, le bas du pied de page passe au-dessus de la barre d’onglets. */
-@media (max-width:760px){.sitefoot{padding-bottom:calc(var(--dockh) + 44px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- En-têtes de page ---------- */
-.ph{padding:clamp(48px,8vw,110px) 0 clamp(26px,3.4vw,44px)}
-.ph h1{font-family:var(--head);font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;font-weight:700;letter-spacing:-.048em;text-wrap:balance}
+.ph{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(30px,5vw,68px) 0 clamp(22px,2.8vw,36px)}
+.ph h1{font-family:var(--head);font-size:clamp(2.8rem,7.4vw,5.8rem);line-height:1;font-weight:700;letter-spacing:-.05em;text-wrap:balance}
 .ph p{max-width:46ch;margin-top:16px;color:var(--tx2);font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.42;letter-spacing:-.018em}
+.ph .chips{justify-content:center;margin-top:24px}
 .ph p strong{color:var(--tx);font-weight:600}
 #v-cgu .ph h1{font-size:clamp(2rem,5vw,3.6rem)}
 .lbl .opt{font-weight:400;color:var(--tx3)}
@@ -383,22 +411,33 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 .empty{padding:28px 0;color:var(--tx3)}
 
 /* ---------- Chronologie ---------- */
-/* Une liste par époque, dans un panneau arrondi (comme les réglages de l’iPhone), sous un en-tête qui reste en haut. */
-.tl{margin-top:clamp(22px,3vw,36px)}
-.tl-era + .tl-era{margin-top:clamp(28px,3.6vw,46px)}
-.tl-h{position:sticky;top:calc(var(--barh) + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:0 0 12px;padding:16px 2px 12px;background:rgba(7,10,9,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
-.tl-g{border-radius:22px;background:var(--panel);overflow:hidden}
-.row{--sw:clamp(44px,4vw,54px);--px:clamp(14px,2vw,22px);--gx:clamp(14px,2vw,20px);position:relative;display:grid;grid-template-columns:var(--sw) minmax(0,1fr) auto;gap:4px var(--gx);align-items:center;width:100%;padding:12px var(--px);border:0;background:none;text-align:left;cursor:pointer;transition:background .15s}
-.row + .row::before{content:"";position:absolute;top:0;left:calc(var(--px) + var(--sw) + var(--gx));right:0;height:1px;background:var(--line)}
-.row:hover{background:rgba(255,255,255,.04)}
+/* Une frise : chaque titre est une carte arrondie posée sur un fil. Le point de la carte passe au vert quand le titre
+   est vu, et le fil aussi entre deux titres vus. L’époque flotte en pastille au-dessus de sa liste. */
+.tl{max-width:900px;margin:clamp(6px,1vw,12px) auto 0}
+.tl-era + .tl-era{margin-top:clamp(30px,4vw,52px)}
+.tl-h{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bartop) + var(--barh) + 10px);z-index:5;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;width:fit-content;max-width:100%;margin:0 0 14px;padding:9px 18px 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(12,18,15,.84);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 14px 34px -18px rgba(0,0,0,.9)}
+.tl-h .era-name{font-size:1.06rem;font-weight:650;letter-spacing:-.02em}
+.tl-h .era-span{font-size:.86rem}
+.tl-h .era-count{margin-left:0;font-size:.8rem;font-weight:600;color:var(--accent)}
+.tl-g{display:grid;gap:10px;margin:0;padding:0 0 0 36px;list-style:none}
+.tl-i{position:relative}
+/* Le fil : un trait au-dessus du point, un autre au-dessous ; vert entre deux titres vus. */
+.tl-i::before,.tl-i::after{content:"";position:absolute;left:-25px;width:2px;background:var(--line2)}
+.tl-i::before{top:-10px;bottom:50%}
+.tl-i::after{top:50%;bottom:0}
+.tl-i:first-child::before,.tl-i:last-child::after{display:none}
+.tl-i.up::before,.tl-i.dn::after{background:var(--accent)}
+.tl-dot{position:absolute;left:-36px;top:50%;z-index:1;width:24px;height:24px;margin-top:-12px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--panel3);color:var(--ink)}
+.tl-i.is-seen .tl-dot{background:var(--accent);box-shadow:0 0 16px -2px rgba(63,213,140,.7)}
+.tl-dot svg{width:14px;height:14px}
+.row{--sw:clamp(48px,4.4vw,58px);--gx:clamp(14px,2vw,20px);position:relative;display:grid;grid-template-columns:var(--sw) minmax(0,1fr) auto;gap:4px var(--gx);align-items:center;width:100%;padding:12px clamp(14px,2vw,20px) 12px 12px;border:0;border-radius:22px;background:var(--panel);box-shadow:var(--sh1);text-align:left;cursor:pointer;transition:background .2s,transform .35s var(--ease)}
+.row:hover{background:var(--panel2);transform:translateY(-2px)}
 .row-t{display:block;font-weight:600;font-size:1.02rem;line-height:1.25;letter-spacing:-.016em;transition:color .15s}
 .row:hover .row-t{color:var(--link)}
-.sw{position:relative;display:grid;place-items:center;width:var(--sw);aspect-ratio:2/3;border-radius:9px;background:linear-gradient(162deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 16px -10px rgba(0,0,0,.9);font-family:var(--display);font-size:1.15rem;font-weight:800;font-stretch:68%;font-variant-numeric:tabular-nums;color:#fff}
+.sw{position:relative;display:grid;place-items:center;width:var(--sw);aspect-ratio:2/3;border-radius:10px;background:linear-gradient(162deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 16px -10px rgba(0,0,0,.9);font-family:var(--display);font-size:1.15rem;font-weight:800;font-stretch:68%;font-variant-numeric:tabular-nums;color:#fff}
 .sw.has-art{background:var(--panel2)}
 .sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .sw b{position:absolute;top:4px;left:4px;padding:.12em .36em .04em;border-radius:6px;background:rgba(6,10,8,.66);font-size:.72rem;line-height:1.25;font-weight:800}
-.sw-seen{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);box-shadow:0 0 0 2px var(--panel)}
-.sw-seen svg{width:62%;height:62%}
 .row-b{min-width:0}
 .row-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px;color:var(--tx2);font-size:.86rem}
 .row-m i{font-style:normal;color:var(--tx3);margin-right:.35em}
@@ -407,20 +446,25 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 .row-r{display:grid;justify-items:end;gap:3px}
 .row-a{font-size:.78rem;color:var(--tx3);font-variant-numeric:tabular-nums}
 @media (max-width:560px){
+  .tl-g{padding-left:30px}
+  .tl-i::before,.tl-i::after{left:-20px}
+  .tl-dot{left:-30px;width:22px;height:22px;margin-top:-11px}
   .row{grid-template-columns:var(--sw) minmax(0,1fr)}
   .row-r{grid-column:2;display:flex;align-items:center;gap:10px;justify-self:start}
 }
 
 /* ---------- Classement ---------- */
-.th{display:grid;gap:14px;margin-bottom:22px}
-.th-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.th{display:grid;justify-items:center;gap:14px;margin-bottom:clamp(20px,2.6vw,30px);text-align:center}
+.th .chips{justify-content:center}
+.th-a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
 .hint{color:var(--tx3);font-size:.88rem}
 .save{color:var(--tx3);font-size:.86rem}
-.tiers{display:grid;gap:10px}
-.tier{display:grid;grid-template-columns:clamp(56px,7vw,84px) minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--panel)}
-.tier-l{display:grid;place-items:center;font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:900;font-stretch:125%;color:var(--ink);background:var(--tc)}
+/* Chaque ligne est une grande carte arrondie ; sa lettre, une pastille de couleur en relief. */
+.tiers{display:grid;gap:12px}
+.tier{display:grid;grid-template-columns:clamp(68px,8.4vw,104px) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--panel);box-shadow:var(--sh1)}
+.tier-l{display:grid;place-items:center;margin:8px;border-radius:21px;font-family:var(--display);font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:900;font-stretch:125%;color:var(--ink);background:var(--tc);background:linear-gradient(165deg,color-mix(in srgb,var(--tc),#fff 18%),color-mix(in srgb,var(--tc),#000 20%));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 30px -16px var(--tc)}
 .tier-l[role="button"]{cursor:pointer}
-.tier-z{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));align-content:start;gap:8px;padding:12px;min-height:96px;transition:background .15s}
+.tier-z{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));align-content:start;gap:8px;padding:14px 14px 14px 6px;min-height:112px;transition:background .15s}
 .tier-z.is-over{background:var(--accent-s)}
 .tile{position:relative;min-width:0;padding:0;border:0;background:none;border-radius:10px;cursor:pointer}
 .tile.drop-b::before,.tile.drop-a::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-radius:4px;background:var(--accent)}
@@ -432,11 +476,10 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 .tile.is-sel .cover{box-shadow:0 0 0 3px var(--accent),0 10px 30px -8px var(--c1)}
 .tile.is-drag{opacity:.3}
 .pool{margin-top:clamp(26px,3.4vw,40px)}
-.pool-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;font-family:var(--head);font-size:1.3rem;font-weight:600;letter-spacing:-.025em}
-.pool-h span{color:var(--tx3);font-family:var(--font);font-size:.9rem;font-weight:500;letter-spacing:0}
-.pool-z{border-radius:22px;border:1.5px dashed var(--line2);background:transparent}
+.pool-h{margin-bottom:clamp(14px,1.8vw,20px)}
+.pool-z{padding:14px;border-radius:28px;border:1.5px dashed var(--line2);background:transparent}
 .pool-e{grid-column:1/-1;align-self:center;padding:14px 8px;color:var(--tx3)}
-#placebar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 20px);padding:8px 8px 8px 20px;border-radius:999px;background:rgba(17,24,21,.94);border:1px solid var(--line2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--sh2)}
+#placebar{position:fixed;left:50%;bottom:calc(var(--dockh) + 28px + env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 20px);padding:8px 8px 8px 20px;border-radius:999px;background:rgba(17,24,21,.94);border:1px solid var(--line2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--sh2)}
 .pb-t{min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-b{display:flex;gap:6px;flex:none}
 .pb-k,.pb-x{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:var(--raise)}
@@ -450,22 +493,33 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 }
 
 /* ---------- Personnages ---------- */
-.charbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:clamp(30px,4vw,48px)}
-.search{display:flex;align-items:center;gap:8px;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);flex:1 1 240px;max-width:360px;transition:border-color .2s,box-shadow .2s}
+/* Une section par groupe, sous un grand titre en deux tons ; chaque personnage est une carte arrondie qui se soulève. */
+.charbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin:0 auto clamp(28px,3.6vw,44px)}
+.charbar .chips{justify-content:center}
+.search{display:flex;align-items:center;gap:8px;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);flex:0 1 320px;min-width:min(100%,240px);transition:border-color .2s,box-shadow .2s}
 .search svg{width:17px;height:17px;color:var(--tx3);flex:none}
 .search input{flex:1;min-width:0;border:0;background:none;padding:0;outline:0}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(63,213,140,.16)}
-.chars{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,24vw,160px),1fr));gap:clamp(30px,4vw,48px) clamp(14px,2vw,26px)}
-.char{display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;text-align:center;cursor:pointer;border-radius:16px;min-width:0}
-.mono{display:grid;place-items:center;width:min(100%,136px);aspect-ratio:1;border-radius:50%;background:radial-gradient(80% 80% at 28% 20%,rgba(255,255,255,.26),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 36px -18px rgba(0,0,0,.95);font-family:var(--display);font-size:clamp(1.45rem,3.4vw,2.3rem);font-weight:800;font-stretch:118%;letter-spacing:-.04em;color:#fff;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.cgrp + .cgrp{margin-top:clamp(40px,5vw,66px)}
+.cgrp .h-sec{margin-bottom:clamp(16px,2vw,24px)}
+.chars{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fill,minmax(clamp(146px,16vw,188px),1fr));gap:12px}
+.char{display:flex;flex-direction:column;align-items:center;min-width:0;padding:24px 14px 20px;border:0;border-radius:28px;background:var(--panel);box-shadow:var(--sh1);text-align:center;cursor:pointer;transition:background .2s,transform .35s var(--ease)}
+.char:hover{background:var(--panel2);transform:translateY(-4px)}
+.mono{display:grid;place-items:center;width:min(100%,108px);aspect-ratio:1;border-radius:50%;background:radial-gradient(80% 80% at 28% 20%,rgba(255,255,255,.26),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 36px -18px rgba(0,0,0,.95);font-family:var(--display);font-size:clamp(1.45rem,3.4vw,2.3rem);font-weight:800;font-stretch:118%;letter-spacing:-.04em;color:#fff;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
 .char-n{display:block;margin-top:14px;font-weight:600;line-height:1.2;letter-spacing:-.016em}
 .char-a{display:block;margin-top:2px;color:var(--tx2);font-size:.88rem;line-height:1.25}
-.char-c{display:block;margin-top:4px;color:var(--tx3);font-size:.8rem}
+.char-c{display:block;margin-top:auto;padding-top:6px;color:var(--tx3);font-size:.8rem}
 
 /* ---------- Avancée ---------- */
-/* Tout est gris tant que le film n’est pas noté. */
-.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:clamp(30px,3.8vw,48px)}
+/* En haut, le nombre de films notés et la barre ; puis une section par époque. Un film reste gris tant qu’il n’est pas noté. */
+.adv-top{display:grid;justify-items:center;max-width:720px;margin:0 auto clamp(30px,4vw,50px);text-align:center}
+.adv-n{font-family:var(--head);font-size:clamp(3.2rem,7.6vw,5.6rem);line-height:1;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFFFFF 25%,#A6EEC9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.adv-n small{margin-left:4px;font-size:.38em;letter-spacing:-.01em;-webkit-text-fill-color:var(--tx3)}
+.adv-l{margin-top:6px;color:var(--tx2);font-weight:600}
+.meter{width:100%;height:10px;margin-top:20px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent) 60%,#BDF5D7);box-shadow:0 0 16px -2px rgba(63,213,140,.6);transition:width .6s var(--ease)}
+.adv-era + .adv-era{margin-top:clamp(36px,4.6vw,60px)}
+.sec-n{flex:none;color:var(--tx3);font-size:.92rem;font-weight:500;font-variant-numeric:tabular-nums}
 .adv{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(clamp(100px,10.6vw,140px),1fr));gap:clamp(18px,2.2vw,26px) clamp(10px,1.3vw,16px)}
 .adv .cover{filter:grayscale(1) brightness(.5) contrast(.9);transition:transform .3s var(--ease),box-shadow .3s,filter .3s}
 .adv .is-rated .cover{filter:none}
@@ -475,7 +529,7 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 
 /* ---------- Compte, contact ---------- */
 /* Une colonne étroite, des sections séparées par un filet, des champs hauts et arrondis. */
-.acct{display:grid;gap:clamp(24px,3vw,32px);max-width:680px}
+.acct{display:grid;gap:clamp(24px,3vw,32px);max-width:680px;margin:0 auto}
 .acct-part{display:contents}
 .acct-part > *{padding-top:clamp(24px,3vw,32px);border-top:1px solid var(--line)}
 #acct-top > :first-child{padding-top:0;border-top:0}
@@ -511,7 +565,7 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 .auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .auth-alt{display:grid;gap:8px}
 .auth-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.legal{display:grid;gap:30px;max-width:760px;color:var(--tx2);line-height:1.6}
+.legal{display:grid;gap:30px;max-width:760px;margin:0 auto;color:var(--tx2);line-height:1.6}
 .legal h2{margin-bottom:8px;font-family:var(--head);font-size:1.25rem;font-weight:600;letter-spacing:-.02em;color:var(--tx)}
 .legal p + p{margin-top:10px}
 .legal{counter-reset:art}
@@ -643,7 +697,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 
 /* ---------- Bulle, message ---------- */
 #tip{position:fixed;z-index:70;padding:.42em .8em;border-radius:10px;background:rgba(26,36,31,.97);color:var(--tx);border:1px solid var(--line2);box-shadow:0 10px 28px -10px #000;font-size:.8rem;font-weight:600;white-space:nowrap;pointer-events:none}
-#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:80;max-width:calc(100% - 28px);padding:.7em 1.25em;border-radius:999px;background:rgba(22,31,27,.94);color:var(--tx);border:1px solid var(--line2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--sh2);font-weight:600;font-size:.92rem;text-align:center;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .2s,transform .2s}
+#toast{position:fixed;left:50%;bottom:calc(var(--dockh) + 34px + env(safe-area-inset-bottom,0px));z-index:80;max-width:calc(100% - 28px);padding:.7em 1.25em;border-radius:999px;background:rgba(22,31,27,.94);color:var(--tx);border:1px solid var(--line2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--sh2);font-weight:600;font-size:.92rem;text-align:center;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){#toast{bottom:calc(var(--dockh) + 76px + env(safe-area-inset-bottom,0px))}}
 
@@ -672,12 +726,12 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 @keyframes fall2{to{transform:translateY(421px)}}
 @keyframes sway{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
 /* La guirlande : le fil et les ampoules (::after), et un halo qui scintille sur une ampoule sur deux (::before). */
-.noel .bar::before,.noel .bar::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:20px;pointer-events:none;background-size:140px 20px;background-repeat:round no-repeat}
+.noel .bar::before,.noel .bar::after{content:"";position:absolute;left:26px;right:26px;top:calc(100% - 3px);height:20px;pointer-events:none;background-size:140px 20px;background-repeat:round no-repeat}
 .noel .bar::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='20' viewBox='0 0 140 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='a'%3E%3Cstop offset='0' stop-color='%23ff3b47' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23ff3b47' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b'%3E%3Cstop offset='0' stop-color='%23ffc53d' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23ffc53d' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='c'%3E%3Cstop offset='0' stop-color='%233ddc84' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%233ddc84' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='d'%3E%3Cstop offset='0' stop-color='%236cc4ff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%236cc4ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 1.5Q17.5 9 35 1.5Q52.5 9 70 1.5Q87.5 9 105 1.5Q122.5 9 140 1.5' fill='none' stroke='%23fff' stroke-opacity='.35'/%3E%3Ccircle cx='17.5' cy='10.6' r='7.5' fill='url(%23a)'/%3E%3Ccircle cx='52.5' cy='10.6' r='7.5' fill='url(%23b)'/%3E%3Ccircle cx='87.5' cy='10.6' r='7.5' fill='url(%23c)'/%3E%3Ccircle cx='122.5' cy='10.6' r='7.5' fill='url(%23d)'/%3E%3Cg fill='%234a4a52'%3E%3Crect x='16.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='51.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='86.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3Crect x='121.2' y='4.7' width='2.6' height='2.6' rx='.6'/%3E%3C/g%3E%3Cellipse cx='17.5' cy='10.6' rx='2.4' ry='3.4' fill='%23ff3b47'/%3E%3Cellipse cx='52.5' cy='10.6' rx='2.4' ry='3.4' fill='%23ffc53d'/%3E%3Cellipse cx='87.5' cy='10.6' rx='2.4' ry='3.4' fill='%233ddc84'/%3E%3Cellipse cx='122.5' cy='10.6' rx='2.4' ry='3.4' fill='%236cc4ff'/%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Cellipse cx='16.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='51.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='86.7' cy='9.3' rx='.6' ry='1.1'/%3E%3Cellipse cx='121.7' cy='9.3' rx='.6' ry='1.1'/%3E%3C/g%3E%3C/svg%3E")}
 .noel .bar::before{background-image:radial-gradient(circle at 12.5% 53%,rgba(255,59,71,.75),transparent 9px),radial-gradient(circle at 62.5% 53%,rgba(61,220,132,.65),transparent 9px);animation:twinkle 1.4s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.1}to{opacity:1}}
-/* Les en-têtes d’époque de la Chronologie : leur marge du haut passe sous la guirlande, sans vide où la liste se verrait. */
-.noel .tl-h{padding-top:30px}
+/* Les pastilles d’époque de la Chronologie s’arrêtent sous la guirlande. */
+.noel .tl-h{top:calc(env(safe-area-inset-top,0px) + var(--bartop) + var(--barh) + 28px)}
 /* Le bonnet, posé sur l’anneau du logo ; dans l’ouverture, il tombe quand le point jaune apparaît. */
 .noel .hat{display:inline}
 .noel .ring,.noel .intro-ring{overflow:visible}
@@ -690,7 +744,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .lift:hover .cover,.lift:hover .mono,.tile:hover .cover,.fi:hover,.avc:hover{transform:none}
+  .lift:hover .cover,.lift:hover .mono,.tile:hover .cover,.fi:hover,.avc:hover,.row:hover,.char:hover{transform:none}
 }
 </style>
 </head>
@@ -733,14 +787,14 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 
 <main id="main">
   <section class="view" id="v-films">
-    <!-- Le haut de page, à la manière d’Apple : le titre, deux liens, et un éventail d’affiches centré sur le prochain film. -->
+    <!-- Le haut de page, à la manière d’Apple : le titre, deux liens, et la roulette des films, centrée sur le prochain film. -->
     <div class="hero">
       <div class="hero-in wrap">
         <p class="fetes"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 4.3L12 6.5l2.4-2.2M9.6 19.7L12 17.5l2.4 2.2M4.6 10.5l3.1-.9-.7-3.2M19.4 13.5l-3.1.9.7 3.2M4.6 13.5l3.1.9-.7 3.2M19.4 10.5l-3.1-.9.7-3.2"/></g></svg>Joyeuses fêtes</p>
         <h1 class="hero-t">Marvel Cinematic Universe</h1>
         <div class="cta hero-cta"><a class="lnk" href="#tout">Voir la chronologie</a><a class="lnk" href="#classement">Faire ma tier list</a></div>
       </div>
-      <div class="fan" id="fan" aria-hidden="true"></div>
+      <div class="fan" id="fan" tabindex="0" role="group" aria-roledescription="roulette" aria-label="Les films" aria-describedby="fan-help"></div>
     </div>
     <div class="ribbons" aria-hidden="true">
       <div class="ribbon r2"><div class="rb-t" id="rb-noel"></div></div>
@@ -778,8 +832,8 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
     <header class="ph">
       <h1>Chronologie</h1>
       <p id="all-lede"></p>
+      <div class="chips" id="all-filters" role="group" aria-label="Filtrer la chronologie"></div>
     </header>
-    <div class="chips" id="all-filters" role="group" aria-label="Filtrer la chronologie"></div>
     <div class="tl" id="tl"></div>
     <p class="foot">Ordre : la chronologie officielle publiée par Marvel, version d’octobre 2026, saison par saison, avec Deadpool, Deadpool 2 et Spider-Man: Brand New Day placés d’après l’époque de leur histoire. Les courts-métrages One-Shot ne sont pas repris. L’Incroyable Hulk (2008) est volontairement absent.</p>
   </section>
@@ -806,7 +860,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
         <input id="char-q" type="search" placeholder="Un personnage, un acteur" aria-label="Chercher un personnage ou un acteur" autocomplete="off">
       </label>
     </div>
-    <div class="chars" id="chars"></div>
+    <div id="chars"></div>
   </section>
 
   <section class="view wrap" id="v-avancee" hidden>
@@ -815,7 +869,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
       <p id="adv-lede"></p>
     </header>
     <div id="adv-bar"></div>
-    <div class="adv" id="adv"></div>
+    <div id="adv"></div>
   </section>
 
   <section class="view wrap" id="v-compte" hidden>
@@ -870,12 +924,10 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
   </footer>
 </main>
 
-<nav class="dock" aria-label="Pages">
-  <a href="#films" data-tab="films"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.5v15M16 4.5v15" stroke="currentColor" stroke-width="2"/></svg><span>Accueil</span></a>
-  <a href="#tout" data-tab="tout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="7" r="2.2" fill="currentColor"/><circle cx="6" cy="17" r="2.2" fill="currentColor"/><path d="M11 7h9M11 17h9M11 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Chronologie</span></a>
+<nav class="dock" aria-label="Raccourcis">
+  <a href="#films" data-tab="films"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6L12 4l8 6.6v8.3a1.6 1.6 0 01-1.6 1.6H15v-5.6H9v5.6H5.6A1.6 1.6 0 014 18.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Accueil</span></a>
   <a href="#classement" data-tab="classement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Classement</span></a>
-  <a href="#personnages" data-tab="personnages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Personnages</span></a>
-  <a href="#avancee" data-tab="avancee"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Avancée</span></a>
+  <a href="#compte" data-tab="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Compte</span></a>
 </nav>
 
 <div id="placebar" hidden></div>
@@ -1824,7 +1876,7 @@ function artBar(kind, id){
 
 function paintChrome(){
   $$('[data-tab]').forEach(a => {
-    const on = a.dataset.tab === S.view;
+    const on = a.dataset.tab === S.view || (S.view === 'avis' && a.dataset.tab === 'compte');
     a.classList.toggle('is-on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
@@ -1846,21 +1898,184 @@ function paintSave(){
 /* ---------- Films ---------- */
 /* L’affiche d’un titre, pour un fond flouté (variable CSS --art). */
 const artBg = id => { const a = artOf('t', id); return a ? `url("${a.includes('/') ? a : '/_blob/' + a}")` : 'none'; };
-/* Le haut de l’accueil : sept affiches en éventail, centrées sur le prochain film à voir.
-   Rien n’est redessiné tant que les mêmes affiches restent en place. */
-let fanKey = '';
+/* La roulette, en haut de l’accueil : toutes les affiches sur un arc qui tourne en boucle. Au départ, celle du milieu
+   est le prochain film à voir. On la fait tourner en la faisant glisser, avec le pavé tactile, les deux flèches ou le
+   clavier ; un clic sur une affiche de côté l’amène au milieu, un clic sur celle du milieu ouvre sa fiche.
+   Seules les affiches proches du milieu sont dessinées, et leur image n’est chargée qu’à ce moment-là. */
+const FAN = {list:FILMS, pos:0, to:null, home:-1, moved:false, raf:0, wt:0, key:'', drag:null, dragEnd:-1e9, cards:[]};
+const fmod = (a, n) => ((a % n) + n) % n;
+/* Écart d’une affiche avec le milieu, entre -n/2 et n/2 : la roulette tourne en boucle. */
+const fanOff = (i, pos, n) => fmod(i - pos + n / 2, n) - n / 2;
+const fanMid = () => fmod(Math.round(FAN.pos), FAN.list.length);
+/* L’affiche qui sera au milieu : celle vers laquelle la roulette tourne, ou celle qui y est déjà. */
+const fanAim = () => FAN.to != null ? FAN.to : fanMid();
 function renderFan(){
   const el = $('#fan'), rel = FILMS.filter(isOut);
-  const n = Math.min(7, rel.length), at = rel.indexOf(nextUp() || rel[rel.length - 1]);
-  const list = rel.slice(Math.max(0, Math.min(at - (n >> 1), rel.length - n))).slice(0, n);
-  const key = list.map(x => x.id + ':' + (artOf('t', x.id) || '')).join();
-  if (key === fanKey) return;
-  fanKey = key;
-  const mid = (n - 1) / 2;
-  el.innerHTML = list.map((x, i) => {
-    const k = i - mid, a = Math.abs(k);
-    return `<button class="fan-c" tabindex="-1" data-act="open" data-ctx="films" data-id="${x.id}" data-a="${a}" style="--k:${k};--a:${a};z-index:${9 - a}">${coverHTML(x, {seen:false})}</button>`;
-  }).join('');
+  const home = FAN.list.indexOf(nextUp() || rel[rel.length - 1]);
+  const key = FAN.list.map(x => artOf('t', x.id) || '').join();
+  if (key !== FAN.key || !FAN.cards.length){
+    FAN.key = key;
+    el.innerHTML = FAN.list.map((x, i) => `<div class="fan-c is-far" aria-hidden="true" data-i="${i}"></div>`).join('')
+      + `<span class="fan-tag is-next" id="fan-next" hidden>À voir ensuite</span>`
+      + `<button class="fan-tag" id="fan-back" data-act="fan-home" hidden>${ICON.back}Revenir au prochain film</button>`
+      + `<button class="fan-a fan-prev" data-act="fan-step" data-d="-1" aria-label="Film précédent">${ICON.prev}</button>`
+      + `<button class="fan-a fan-next" data-act="fan-step" data-d="1" aria-label="Film suivant">${ICON.next}</button>`
+      + `<p class="sr" id="fan-help">Flèches gauche et droite pour la faire tourner, Entrée pour ouvrir la fiche du film du milieu.</p>`
+      + `<p class="sr" id="fan-live" aria-live="polite"></p>`;
+    FAN.cards = $$('.fan-c', el);
+  }
+  /* Quand le prochain film change (un film vient d’être vu), la roulette le rejoint, sauf si on l’a tournée ailleurs. */
+  if (home !== FAN.home){
+    const first = FAN.home < 0, away = FAN.moved && fanMid() !== FAN.home;
+    FAN.home = home;
+    if (first) FAN.pos = home;
+    else if (!away){ FAN.moved = false; fanGo(home, true); return; }
+  }
+  fanPaint();
+  fanTag();
+}
+function fanPaint(){
+  const n = FAN.list.length, vis = mq('(max-width:640px)') ? 2 : 3;
+  FAN.cards.forEach((c, i) => {
+    const k = fanOff(i, FAN.pos, n), a = Math.abs(k);
+    if (a > vis + .75){ c.classList.add('is-far'); c.classList.remove('is-mid'); return; }
+    if (!c.firstChild) c.innerHTML = coverHTML(FAN.list[i], {seen:false});
+    c.classList.remove('is-far');
+    c.classList.toggle('is-mid', a < .5);
+    c.style.setProperty('--k', k.toFixed(3));
+    c.style.setProperty('--a', a.toFixed(3));
+    c.style.zIndex = 100 - Math.round(a * 10);
+  });
+}
+/* Au-dessus du milieu : « À voir ensuite » si c’est le prochain film, sinon un bouton pour y revenir. */
+function fanTag(){
+  const next = nextUp(), x = FAN.list[fanMid()], on = !!next && x === next;
+  $('#fan-next').hidden = !on;
+  $('#fan-back').hidden = on || !next;
+  $('#fan').setAttribute('aria-label', `Les films. Au milieu : ${x.t}${on ? ', à voir ensuite' : ''}`);
+}
+/* Arrête la roulette là où elle est (un doigt ou le pavé tactile la reprend). */
+function fanStop(){
+  cancelAnimationFrame(FAN.raf);
+  clearTimeout(FAN.wt);
+  FAN.to = null;
+}
+/* Tourne jusqu’à l’affiche target ; wrap : par le plus court chemin autour de la boucle. */
+function fanGo(target, wrap){
+  const el = $('#fan'), n = FAN.list.length, from = FAN.pos;
+  fanStop();
+  const d = wrap ? fanOff(target, from, n) : target - from;
+  FAN.to = fmod(Math.round(from + d), n);
+  const end = () => {
+    FAN.to = null;
+    FAN.pos = fanMid();
+    fanPaint();
+    fanTag();
+    el.classList.remove('is-moving');
+    if (FAN.moved){ const x = FAN.list[fanMid()]; $('#fan-live').textContent = x.t + (x === nextUp() ? ', à voir ensuite' : ''); }
+  };
+  if (Math.abs(d) < .001 || document.hidden || mq('(prefers-reduced-motion:reduce)')){ FAN.pos = fmod(from + d, n); end(); return; }
+  el.classList.add('is-moving');
+  const t0 = performance.now(), dur = Math.min(900, 320 + Math.abs(d) * 70);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    FAN.pos = fmod(from + d * e, n);
+    fanPaint();
+    if (p < 1) FAN.raf = requestAnimationFrame(step); else end();
+  };
+  FAN.raf = requestAnimationFrame(step);
+}
+/* Une affiche plus loin, ou plus près ; plusieurs appuis de suite s’ajoutent. */
+function fanStep(s){
+  FAN.moved = true;
+  fanGo(fanAim() + s, true);
+}
+/* Un clic sur une affiche : celle du milieu ouvre sa fiche, une autre vient au milieu. */
+function fanPick(i){
+  if (i === fanAim()){ S.lastFocus = '#fan'; openTitle(FAN.list[i].id, 'films'); return; }
+  FAN.moved = true;
+  fanGo(i, true);
+}
+function fanWire(){
+  const el = $('#fan'), n = () => FAN.list.length;
+  /* La distance, en pixels, d’une affiche à la suivante. */
+  const stepPx = () => { const c = FAN.cards.find(x => !x.classList.contains('is-far')); return (c ? c.offsetWidth : 160) * (mq('(max-width:640px)') ? .58 : .66); };
+  el.addEventListener('dragstart', e => e.preventDefault());
+  el.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.fan-a, .fan-tag')) return;
+    /* La roulette prend le focus, pour que les flèches du clavier la fassent tourner ensuite. */
+    if (document.activeElement !== el) el.focus({preventScroll:true});
+    const was = FAN.to != null;
+    fanStop();
+    FAN.drag = {id:e.pointerId, x:e.clientX, pos:FAN.pos, moved:false, was, lx:e.clientX, lt:e.timeStamp, v:0, px:stepPx()};
+  });
+  el.addEventListener('pointermove', e => {
+    const d = FAN.drag;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved){
+      if (Math.abs(dx) < 7) return;
+      d.moved = true;
+      FAN.moved = true;
+      try{ el.setPointerCapture(d.id); }catch(err){}
+      el.classList.add('is-moving', 'is-grab');
+    }
+    const dt = Math.max(1, e.timeStamp - d.lt);
+    d.v = .7 * ((e.clientX - d.lx) / dt) + .3 * d.v;
+    d.lx = e.clientX;
+    d.lt = e.timeStamp;
+    FAN.pos = fmod(d.pos - dx / d.px, n());
+    fanPaint();
+  });
+  const up = e => {
+    const d = FAN.drag;
+    if (!d || e.pointerId !== d.id) return;
+    FAN.drag = null;
+    el.classList.remove('is-grab');
+    if (!d.moved){
+      /* Un appui pendant que la roulette tournait : elle s’arrête sur l’affiche la plus proche. */
+      if (d.was || Math.abs(FAN.pos - Math.round(FAN.pos)) > .001) fanGo(Math.round(FAN.pos), false);
+      return;
+    }
+    FAN.dragEnd = e.timeStamp;
+    /* Lancée : elle continue un peu sur son élan, puis s’arrête sur une affiche. */
+    const v = e.timeStamp - d.lt > 90 ? 0 : d.v;
+    fanGo(Math.round(FAN.pos + Math.max(-6, Math.min(6, -v * 220 / d.px))), false);
+  };
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('click', e => {
+    const c = e.target.closest('.fan-c');
+    if (c && e.timeStamp - FAN.dragEnd > 400) fanPick(+c.dataset.i);
+  });
+  /* Pavé tactile : un glissement horizontal la fait tourner ; un glissement vertical fait défiler la page. */
+  el.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    fanStop();
+    FAN.moved = true;
+    el.classList.add('is-moving');
+    FAN.pos = fmod(FAN.pos + e.deltaX * (e.deltaMode === 1 ? 16 : 1) / stepPx(), n());
+    fanPaint();
+    clearTimeout(FAN.wt);
+    FAN.wt = setTimeout(() => fanGo(Math.round(FAN.pos), false), 160);
+  }, {passive:false});
+  el.addEventListener('keydown', e => {
+    if (e.target !== el || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      fanStep(e.key === 'ArrowRight' ? 1 : -1);
+    } else if (e.key === 'Home'){
+      e.preventDefault();
+      ACT['fan-home']();
+    } else if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      S.lastFocus = '#fan';
+      openTitle(FAN.list[fanAim()].id, 'films');
+    }
+  });
+  const m = window.matchMedia ? matchMedia('(max-width:640px)') : null;
+  if (m && m.addEventListener) m.addEventListener('change', fanPaint);
 }
 /* Le bandeau incliné : les titres des films, dans l’ordre, en boucle. À Noël, un bandeau rouge le croise. */
 function buildRibbons(){
@@ -2023,14 +2238,22 @@ function renderAdv(){
   const rated = rel.filter(f => (rev(f.id) || {}).r > 0);
   $('#adv-lede').textContent = rated.length === rel.length
     ? `Les ${rel.length} films sont notés.`
-    : `${rated.length} film${rated.length > 1 ? 's notés' : ' noté'} sur ${rel.length}. Un film reprend ses couleurs dès que tu lui donnes une note.`;
-  $('#adv-bar').innerHTML = `<div class="meter" role="progressbar" aria-label="Films notés" aria-valuemin="0" aria-valuemax="${rel.length}" aria-valuenow="${rated.length}"><i style="width:${rel.length ? rated.length / rel.length * 100 : 0}%"></i></div>`;
+    : 'Un film reprend ses couleurs dès que tu lui donnes une note.';
+  $('#adv-bar').innerHTML = `<div class="adv-top"><p class="adv-n">${rated.length}<small>/${rel.length}</small></p><p class="adv-l">film${rated.length > 1 ? 's notés' : ' noté'}</p>`
+    + `<div class="meter" role="progressbar" aria-label="Films notés" aria-valuemin="0" aria-valuemax="${rel.length}" aria-valuenow="${rated.length}"><i style="width:${rel.length ? rated.length / rel.length * 100 : 0}%"></i></div></div>`;
   const before = S.advSeen;
-  $('#adv').innerHTML = FILMS.map(f => {
+  const card = f => {
     const r = (rev(f.id) || {}).r || 0;
     const label = `${f.t}, film ${f.fn}, ${r ? 'noté ' + fmtR(r) + ' sur 5' : isOut(f) ? 'pas encore noté' : 'à venir'}`;
     return `<button class="card lift${r ? ' is-rated' : ''}${r && before && !before.has(f.id) ? ' is-new' : ''}" data-act="open" data-ctx="films" data-id="${f.id}" aria-label="${h(label)}">${coverHTML(f)}`
       + `<span class="card-cap"><span class="card-u">${pad(f.fn)}</span>${r ? starsHTML(r) : ''}</span></button>`;
+  };
+  /* Une section par époque, sous un grand titre en deux tons. */
+  $('#adv').innerHTML = ERAS.map((era, ei) => {
+    const list = FILMS.filter(f => f.e === ei);
+    if (!list.length) return '';
+    const out = list.filter(isOut).length, nr = list.filter(f => (rev(f.id) || {}).r > 0).length, k = 'av' + ei;
+    return `<section class="adv-era${rvIn(k)}"${rvAt(k)}><div class="sec-h rv"><h2 class="h-sec sm">${era.name}.${era.span ? ` <span>${era.span}</span>` : ''}</h2>${out ? `<span class="sec-n">${nr}/${out} noté${nr > 1 ? 's' : ''}</span>` : ''}</div><div class="adv rv">${list.map(card).join('')}</div></section>`;
   }).join('');
   S.advSeen = new Set(rated.map(f => f.id));
 }
@@ -2358,8 +2581,8 @@ function rowHTML(x){
   const [c1, c2] = pal(x);
   const out = isOut(x), r = rev(x.id), a = avg(x.id), art = artOf('t', x.id);
   return `<button class="row" data-act="open" data-ctx="all" data-id="${x.id}">`
-    + `<span class="sw${art ? ' has-art' : ''}" style="--c1:${c1};--c2:${c2}">${art ? artImg(art) + `<b>${pad(x.n)}</b>` : pad(x.n)}${isSeen(x.id) ? `<span class="sw-seen">${ICON.check}</span>` : ''}</span>`
-    + `<span class="row-b"><span class="row-t">${h(x.t)}</span><span class="row-m"><span class="kind k-${x.k}">${KIND[x.k]}</span>`
+    + `<span class="sw${art ? ' has-art' : ''}" style="--c1:${c1};--c2:${c2}">${art ? artImg(art) + `<b>${pad(x.n)}</b>` : pad(x.n)}</span>`
+    + `<span class="row-b"><span class="row-t">${h(x.t)}${isSeen(x.id) ? '<span class="sr">, vu</span>' : ''}</span><span class="row-m"><span class="kind k-${x.k}">${KIND[x.k]}</span>`
     + (out ? (x.u ? `<span><i>Époque</i>${h(x.u)}</span>` : '') + `<span><i>Sortie</i>${h(x.y)}</span>` : `<span>Au cinéma le ${fmtDate(x.soon)}</span>`)
     + `</span></span>`
     + `<span class="row-r">${out ? starsHTML(r ? r.r : 0) : ''}${a && a.n > 1 ? `<span class="row-a">Moyenne ${fmtR(a.v)}</span>` : ''}</span></button>`;
@@ -2371,10 +2594,14 @@ function renderAll(){
   $('#all-lede').textContent = `${nF} films et ${nO} séries, saisons et épisodes spéciaux, dans l’ordre où l’histoire se déroule.`;
   $('#all-filters').innerHTML = [['tout','Tout'],['films','Films'],['series','Séries'],['autres','Animation et épisodes spéciaux']]
     .map(([v, l]) => `<button class="chip" data-act="filter" data-v="${v}" aria-pressed="${f === v}">${l}</button>`).join('');
+  /* Une frise par époque : le point d’un titre vu passe au vert, et le fil aussi entre deux titres vus. */
   $('#tl').innerHTML = ERAS.map((era, ei) => {
     const list = T.filter(x => x.e === ei && ok(x));
     if (!list.length) return '';
-    return `<section class="tl-era"><h2 class="tl-h"><span class="era-name">${era.name}</span><span class="era-span">${era.all}</span></h2><div class="tl-g">${list.map(rowHTML).join('')}</div></section>`;
+    const seen = list.map(x => isSeen(x.id)), nv = seen.filter(Boolean).length, k = 'tl' + ei;
+    return `<section class="tl-era${rvIn(k)}"${rvAt(k)}><h2 class="tl-h rv"><span class="era-name">${era.name}</span>${era.all ? `<span class="era-span">${era.all}</span>` : ''}${nv ? `<span class="era-count">${nv} vu${nv > 1 ? 's' : ''} sur ${list.length}</span>` : ''}</h2><ol class="tl-g rv">`
+      + list.map((x, i) => `<li class="tl-i${seen[i] ? ' is-seen' : ''}${seen[i] && seen[i - 1] ? ' up' : ''}${seen[i] && seen[i + 1] ? ' dn' : ''}"><span class="tl-dot" aria-hidden="true">${seen[i] ? ICON.check : ''}</span>${rowHTML(x)}</li>`).join('')
+      + `</ol></section>`;
   }).join('') || '<p class="empty">Rien dans cette catégorie.</p>';
 }
 
@@ -2436,7 +2663,7 @@ function renderTiers(){
     + `<div class="tier-l"${editable ? ` role="button" tabindex="0" data-act="place" data-tier="${t}" aria-label="Classer le film sélectionné en ${t}"` : ''}>${t}</div>`
     + `<div class="tier-z" data-zone="${t}">${rows[t].map(id => tileHTML(byId.get(id), editable)).join('')}</div></div>`).join('');
   $('#pool').innerHTML = editable
-    ? `<section class="pool"><h2 class="pool-h">À classer<span>${pool.length}</span></h2><div class="tier-z pool-z" data-zone="">${pool.map(f => tileHTML(f, true)).join('') || '<p class="pool-e">Tout est classé.</p>'}</div></section>`
+    ? `<section class="pool"><h2 class="h-sec sm pool-h">À classer. <span>${pool.length ? `${pool.length} film${pool.length > 1 ? 's' : ''}.` : 'Aucun film.'}</span></h2><div class="tier-z pool-z" data-zone="">${pool.map(f => tileHTML(f, true)).join('') || '<p class="pool-e">Tout est classé.</p>'}</div></section>`
     : (pool.length ? `<p class="hint" style="margin-top:16px">${pool.length} film${pool.length > 1 ? 's' : ''} non classé${pool.length > 1 ? 's' : ''}.</p>` : '');
   renderPlacebar();
   paintSave();
@@ -2458,12 +2685,19 @@ function renderChars(){
   $('#char-filters').innerHTML = [['tous','Tous']].concat(Object.keys(GROUPS).map(k => [k, GROUPS[k]]))
     .map(([v, l]) => `<button class="chip" data-act="cgroup" data-v="${v}" aria-pressed="${g === v}">${l}</button>`).join('');
   const list = CH.filter(c => (g === 'tous' || c.g === g) && (!q || norm(`${c.n} ${c.a} ${c.by}`).includes(q)));
-  $('#chars').innerHTML = list.map(c => {
+  const card = c => {
     const n = c.apps.length;
-    return `<button class="char lift" data-act="char" data-id="${c.id}">${monoHTML(c)}`
+    return `<button class="char" data-act="char" data-id="${c.id}">${monoHTML(c)}`
       + `<span class="char-n">${h(c.n)}</span>${c.a ? `<span class="char-a">${h(c.a)}</span>` : ''}`
       + `<span class="char-c">${n} film${n > 1 ? 's' : ''}${c.tv.length ? `, ${c.tv.length} série${c.tv.length > 1 ? 's' : ''}` : ''}</span></button>`;
-  }).join('') || '<p class="empty">Aucun personnage ne correspond.</p>';
+  };
+  /* Une section par groupe, sous un grand titre ; pendant une recherche, une seule grille. */
+  $('#chars').innerHTML = !list.length ? '<p class="empty">Aucun personnage ne correspond.</p>'
+    : q ? `<div class="chars">${list.map(card).join('')}</div>`
+    : Object.keys(GROUPS).map(k => {
+      const l = list.filter(c => c.g === k), key = 'cg' + k;
+      return l.length ? `<section class="cgrp${rvIn(key)}"${rvAt(key)}><h2 class="h-sec sm rv">${GROUPS[k]}. <span>${l.length} personnage${l.length > 1 ? 's' : ''}.</span></h2><div class="chars rv">${l.map(card).join('')}</div></section>` : '';
+    }).join('');
 }
 
 /* ---------- Fiches ---------- */
@@ -2870,6 +3104,16 @@ function renderContact(){
 }
 
 /* ---------- Orchestration ---------- */
+/* Apparition au défilement : un bloc déjà apparu le reste quand sa page est redessinée (data-rk le désigne). */
+const REV = {io:null, seen:new Set(), obs:new Set()};
+const rvIn = k => REV.seen.has(k) ? ' is-in rv-done' : '';
+const rvAt = k => ` data-reveal data-rk="${k}"`;
+function observeReveal(){
+  if (!REV.io) return;
+  /* Un bloc retiré de la page avant d’être apparu n’est plus observé. */
+  REV.obs.forEach(el => { if (!el.isConnected){ REV.io.unobserve(el); REV.obs.delete(el); } });
+  $$('[data-reveal]:not(.is-in)').forEach(el => { if (!REV.obs.has(el)){ REV.obs.add(el); REV.io.observe(el); } });
+}
 const VIEWS = {films:renderFilms, tout:renderAll, classement:renderTiers, personnages:renderChars, avancee:renderAdv, compte:renderAccount, avis:renderAvis, cgu(){}, contact:renderContact};
 function render(){
   if (S.drag){ S.dirty = true; return; }
@@ -2878,6 +3122,7 @@ function render(){
   if (S.view !== 'classement') renderPlacebar();
   if (S.sheet) refreshSheet();
   paintSave();
+  observeReveal();
 }
 function route(first){
   const name = (location.hash || '').replace(/^#/, '');
@@ -2933,6 +3178,13 @@ function importLocal(silent){
 }
 const ACT = {
   open(el){ keepFocus(el); openTitle(el.dataset.id, el.dataset.ctx); },
+  'fan-step'(el){ fanStep(Number(el.dataset.d)); },
+  'fan-home'(){
+    /* Le bouton disparaît une fois revenu : le focus passe à la roulette. */
+    if (document.activeElement === $('#fan-back')) $('#fan').focus({preventScroll:true});
+    fanGo(FAN.home, true);
+    FAN.moved = false;
+  },
   nav(el){ if (el.dataset.id) openTitle(el.dataset.id); },
   char(el){ keepFocus(el); openChar(el.dataset.id); },
   close(){ closeSheet(); },
@@ -3452,16 +3704,19 @@ function splitTitle(el){
 function watchReveal(){
   if (!('IntersectionObserver' in window) || mq('(prefers-reduced-motion:reduce)')) return;
   document.documentElement.classList.add('rv-on');
-  const io = new IntersectionObserver(list => list.forEach(e => {
+  REV.io = new IntersectionObserver(list => list.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('is-in');
-    io.unobserve(e.target);
+    const el = e.target;
+    el.classList.add('is-in');
+    if (el.dataset.rk) REV.seen.add(el.dataset.rk);
+    REV.io.unobserve(el);
+    REV.obs.delete(el);
     /* La frise ne remonte qu’une fois, pas à chaque retour sur l’accueil. */
-    setTimeout(() => e.target.classList.add('rv-done'), 2400);
-  }), {rootMargin:'0px 0px -10% 0px', threshold:.12});
-  $$('[data-reveal]').forEach(el => io.observe(el));
+    setTimeout(() => el.classList.add('rv-done'), 2400);
+  }), {rootMargin:'0px 0px -10% 0px', threshold:0});
+  observeReveal();
 }
-/* Après l’ouverture, ou tout de suite sans elle : les titres s’écrivent, l’éventail d’affiches se distribue. */
+/* Après l’ouverture, ou tout de suite sans elle : les titres s’écrivent, les affiches de la roulette se distribuent. */
 function heroIn(){
   $$('.split').forEach(el => el.classList.add('go'));
   const fan = $('#fan');
@@ -3501,6 +3756,7 @@ try{ if (localStorage.getItem('marathon.view') === 'grid') S.fview = 'grid'; }ca
 setTimeout(() => { S.stripAuto = false; }, 2600);
 buildRail();
 buildRibbons();
+fanWire();
 $$('.hero-t, .ph h1').forEach(splitTitle);
 watchReveal();
 runIntro();

@@ -14,6 +14,8 @@ python3 -m http.server
 
 Ouvre ensuite http://localhost:8000.
 
+L’ouverture animée ne se joue qu’une fois par onglet. Pour la revoir, ajoute `?intro=1` à l’adresse : http://localhost:8000/?intro=1, ou https://mcuclassement.fr/?intro=1 sur le site en ligne.
+
 ## Le logo
 
 Le logo est un anneau de progression : l’arc vert montre où on en est dans le marathon, le point jaune représente le prochain film. Dans l’en-tête du site, l’arc suit la vraie progression de chaque visiteur.

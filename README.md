@@ -16,7 +16,7 @@ Ouvre ensuite http://localhost:8000.
 
 ## Le logo
 
-Le logo est un anneau de progression : l’arc rouge montre où on en est dans le marathon, le point jaune représente le prochain film. Dans l’en-tête du site, l’arc suit la vraie progression de chaque visiteur.
+Le logo est un anneau de progression : l’arc vert montre où on en est dans le marathon, le point jaune représente le prochain film. Dans l’en-tête du site, l’arc suit la vraie progression de chaque visiteur.
 
 - `favicon.svg` : l’icône des onglets du navigateur.
 - `apple-touch-icon.png` : l’icône quand on ajoute le site à l’écran d’accueil d’un iPhone.
@@ -30,8 +30,8 @@ Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fê
 - de la neige tombe derrière le contenu, sur toutes les pages, et dans l’ouverture animée ;
 - un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête, dans l’ouverture et sur l’icône de l’onglet (`favicon-noel.svg`) ;
 - une guirlande lumineuse pend sous l’en-tête ;
-- la lueur du fond garde son rouge, prend des reflets dorés et un peu de vert sapin en bas à gauche ;
-- l’accueil affiche « Joyeuses fêtes » au-dessus du titre ;
+- la lumière verte du haut prend un reflet doré, et une lueur rouge monte en bas à gauche ;
+- l’accueil affiche « Joyeuses fêtes » au-dessus du titre, et un bandeau rouge « Joyeuses fêtes » croise le bandeau des films ;
 - la barre de la page Avancée devient un sucre d’orge.
 
 Il s’éteint tout seul le 2 janvier à minuit, à l’heure de chaque visiteur : tu n’as rien à faire.

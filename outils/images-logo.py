@@ -18,16 +18,16 @@ import tempfile
 import zlib
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RED, GOLD, BG = '#E0202F', '#FFC53D', '#141418'
+ARC, GOLD, BG = '#3FD58C', '#FFC53D', '#070A09'
 QL_WIDTH = 768   # largeur de la page dans laquelle l'aperçu de macOS dessine le SVG
 
 
 def ring(cx, cy, r, w, dot, pct=72):
-    """L'anneau : piste claire, arc rouge (la progression), point jaune (le prochain film)."""
+    """L'anneau : piste claire, arc vert (la progression), point jaune (le prochain film)."""
     return ('<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="{w}"/>'
             '<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{red}" stroke-width="{w}" stroke-linecap="round" '
             'pathLength="100" stroke-dasharray="{p} 100" transform="rotate(-90 {cx} {cy})"/>'
-            '<circle cx="{cx}" cy="{cy}" r="{dot}" fill="{gold}"/>').format(cx=cx, cy=cy, r=r, w=w, dot=dot, p=pct, red=RED, gold=GOLD)
+            '<circle cx="{cx}" cy="{cy}" r="{dot}" fill="{gold}"/>').format(cx=cx, cy=cy, r=r, w=w, dot=dot, p=pct, red=ARC, gold=GOLD)
 
 
 def svg_partage():
@@ -35,7 +35,7 @@ def svg_partage():
     face = ("@font-face{font-family:'ArchivoE';src:url(data:font/woff2;base64,%s) format('woff2');"
             "font-weight:100 900;font-stretch:62%% 125%%}" % font)
     stops = [(0, .56), (.1, .44), (.2, .34), (.3, .25), (.4, .18), (.5, .12), (.6, .07), (.7, .04), (.8, .016), (.92, 0)]
-    glow = ''.join('<stop offset="%g" stop-color="#C81220" stop-opacity="%g"/>' % s for s in stops)
+    glow = ''.join('<stop offset="%g" stop-color="#1FA866" stop-opacity="%g"/>' % s for s in stops)
     h = QL_WIDTH * 630 / 1200
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%g" viewBox="0 0 1200 630">' % (QL_WIDTH, h)
             + '<defs><style>' + face + '</style><radialGradient id="g">' + glow + '</radialGradient></defs>'

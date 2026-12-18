@@ -286,20 +286,23 @@ button.fan-tag:hover{background:rgba(36,48,42,.94)}
 .note label{color:var(--tx)}
 .note-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .note input{min-width:0;width:15em;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2)}
-/* Les grandes tuiles arrondies, l’une sous l’autre comme sur l’accueil d’Apple : « En salle », puis « À suivre ». */
-.tiles{display:grid;gap:12px;margin:clamp(46px,5.6vw,72px) clamp(8px,1.1vw,14px) 0}
+/* Après le bandeau : « En salle », une section ouverte, puis « À suivre », une carte arrondie de la largeur de l’en-tête. */
+.tiles{display:grid;margin-top:clamp(46px,5.6vw,72px)}
 #notice:not(:empty) + .tiles{margin-top:16px}
-.tile-x{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(26px,2.8vw,36px);background:var(--bg2)}
-.spot{padding:clamp(40px,5vw,66px) 0 0;text-align:center;background:#09120E}
-.spot::before{content:"";position:absolute;inset:-12%;z-index:-2;background:var(--art,none) center 30%/cover;filter:blur(64px) saturate(1.5);opacity:.6}
-.spot::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 0%,rgba(63,213,140,.2),transparent 70%),linear-gradient(180deg,rgba(7,10,9,.5),rgba(7,10,9,.82) 62%,rgba(7,10,9,.9))}
+.tile-x{position:relative;isolation:isolate;overflow:hidden;width:calc(min(var(--maxw),100%) - 2*var(--gut) + 28px);margin:0 auto;border-radius:clamp(26px,2.8vw,36px);border:1px solid var(--line);background:var(--bg2);box-shadow:var(--sh1)}
+.tile-x > .wrap{max-width:none;padding:0 clamp(22px,4vw,56px)}
+/* « En salle » : pas de cadre. L’affiche, nette, se dézoome pendant qu’on descend (--p, de 0 à 1, posé par spotTick),
+   et une lueur tirée de ses couleurs l’entoure, en fondu de tous les côtés. Sans --p (moins d’animations), tout est à sa place. */
+.spot{position:relative;isolation:isolate;text-align:center;padding:clamp(4px,1.2vw,16px) 0 clamp(44px,6vw,84px)}
 .spot-k{display:inline-flex;align-items:center;gap:10px}
 .spot-k i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,213,140,.6)}70%,100%{box-shadow:0 0 0 10px rgba(63,213,140,0)}}
 .spot .h-big{margin-top:10px}
 .spot .lead{max-width:40ch;margin:14px auto 0}
 .spot .cta{margin-top:26px}
-.spot-p{display:block;width:clamp(170px,19vw,240px);margin:clamp(28px,3.4vw,44px) auto 0;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;transform:translateY(14%)}
+.spot-art{position:relative;width:clamp(168px,17vw,224px);margin:clamp(30px,3.6vw,46px) auto 0}
+.spot-art::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:clamp(520px,74vw,1040px);aspect-ratio:1.5;transform:translate(-50%,-50%) scale(calc(.72 + .28*var(--p,1)));background:var(--art,none) center 30%/cover;filter:blur(80px) saturate(1.7);opacity:calc(.12 + .5*var(--p,1));-webkit-mask-image:radial-gradient(closest-side,#000 12%,transparent);mask-image:radial-gradient(closest-side,#000 12%,transparent);pointer-events:none}
+.spot-p{display:block;width:100%;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;transform-origin:50% 0;transform:scale(calc(1 + .6*(1 - var(--p,1))))}
 .spot-p .cover,.next-p .cover{border-radius:18px}
 .next{padding:clamp(30px,3.6vw,50px) 0;background:#0A120E}
 .next::before{content:"";position:absolute;inset:-25%;z-index:-2;background:var(--art,none) center/cover;filter:blur(70px) saturate(1.6);opacity:.55}
@@ -401,6 +404,10 @@ button.fan-tag:hover{background:rgba(36,48,42,.94)}
 /* ---------- En-têtes de page ---------- */
 .ph{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(30px,5vw,68px) 0 clamp(22px,2.8vw,36px)}
 .ph h1{font-family:var(--head);font-size:clamp(2.8rem,7.4vw,5.8rem);line-height:1;font-weight:700;letter-spacing:-.05em;text-wrap:balance}
+/* Les grands titres en Archivo serrée et très grasse, en capitales : un air de titre de film, sans la police de Marvel. */
+.hero-t,.ph h1{font-family:var(--display);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:.005em;line-height:.9}
+.hero-t{font-size:clamp(3.4rem,9.4vw,8.2rem)}
+.ph h1{font-size:clamp(3.4rem,9vw,7.2rem)}
 .ph p{max-width:46ch;margin-top:16px;color:var(--tx2);font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.42;letter-spacing:-.018em}
 .ph .chips{justify-content:center;margin-top:24px}
 .ph p strong{color:var(--tx);font-weight:600}
@@ -801,9 +808,9 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
       <div class="ribbon"><div class="rb-t" id="rb-films"></div></div>
     </div>
     <div class="wrap" id="notice"></div>
-    <!-- Les grandes tuiles, l’une sous l’autre : le film en salle, puis le prochain film à voir. -->
+    <!-- Le film en salle, en section ouverte, puis le prochain film à voir, en carte arrondie. -->
     <div class="tiles">
-      <section class="tile-x spot" id="spot" data-reveal hidden></section>
+      <section class="spot" id="spot" data-reveal hidden></section>
       <section class="tile-x next" id="nextup" data-reveal></section>
     </div>
     <section class="sec mara wrap" data-reveal aria-labelledby="mara-h">
@@ -2561,6 +2568,25 @@ function renderOverview(){
     + item('Ta tier list', `${placed}<small>/${rel.length}</small>`, placed ? 'films classés' : 'Rien de classé pour l’instant');
 }
 /* « En salle » : un film sorti il y a moins de dix semaines, mis en avant avec son affiche. */
+/* « En salle » : pendant qu’on descend, l’affiche se dézoome jusqu’à sa taille et la lueur autour s’allume
+   (--p sur #spot : 0 quand l’affiche entre en bas de l’écran, 1 quand elle est montée d’un peu plus de la moitié).
+   Si l’appareil demande moins d’animations, spotWire ne s’abonne pas et --p reste à 1 : tout est à sa place. */
+const SPOT = {raf:0, on:false};
+function spotTick(){
+  SPOT.raf = 0;
+  const el = $('#spot'), a = el && $('.spot-art', el);
+  if (!a || el.hidden || S.view !== 'films') return;
+  const vh = innerHeight, top = a.getBoundingClientRect().top;
+  el.style.setProperty('--p', Math.min(1, Math.max(0, (vh - top) / (vh * .55))).toFixed(3));
+}
+function spotGo(){ if (SPOT.on && !SPOT.raf) SPOT.raf = requestAnimationFrame(spotTick); }
+function spotWire(){
+  if (mq('(prefers-reduced-motion:reduce)')) return;
+  SPOT.on = true;
+  addEventListener('scroll', spotGo, {passive:true});
+  addEventListener('resize', spotGo);
+  spotGo();
+}
 function renderSpot(){
   const el = $('#spot');
   const now = Date.now();
@@ -2573,7 +2599,8 @@ function renderSpot(){
   el.innerHTML = `<div class="wrap"><p class="eyebrow spot-k rv"><i aria-hidden="true"></i>En salle depuis le ${fmtDate(f.soon)}</p><h2 class="h-big rv">${h(f.t)}</h2>`
     + (f.s ? `<p class="lead rv">${h(f.s)}</p>` : '')
     + `<div class="cta rv"><button class="btn primary" data-act="open" data-ctx="films" data-id="${f.id}">${r && r.r ? 'Voir ma note' : 'Noter ce film'}</button></div></div>`
-    + `<button class="spot-p lift" tabindex="-1" aria-hidden="true" data-act="open" data-ctx="films" data-id="${f.id}">${coverHTML(f)}</button>`;
+    + `<div class="spot-art"><button class="spot-p lift" tabindex="-1" aria-hidden="true" data-act="open" data-ctx="films" data-id="${f.id}">${coverHTML(f)}</button></div>`;
+  spotGo();
 }
 
 /* ---------- Films + séries ---------- */
@@ -3757,6 +3784,7 @@ setTimeout(() => { S.stripAuto = false; }, 2600);
 buildRail();
 buildRibbons();
 fanWire();
+spotWire();
 $$('.hero-t, .ph h1').forEach(splitTitle);
 watchReveal();
 runIntro();

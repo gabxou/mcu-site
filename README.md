@@ -30,7 +30,7 @@ Pour refaire les deux images après un changement de dessin, lance `python3 outi
 
 Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fêtes :
 - de la neige tombe derrière le contenu, sur toutes les pages, et dans l’ouverture animée ;
-- un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête, dans l’ouverture et sur l’icône de l’onglet (`favicon-noel.svg`) ;
+- un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête et sur l’icône de l’onglet (`favicon-noel.svg`), et il tombe sur l’emblème de l’ouverture ;
 - une guirlande lumineuse pend sous l’en-tête ;
 - la lumière verte du haut prend un reflet doré, et une lueur rouge monte en bas à gauche ;
 - l’accueil affiche « Joyeuses fêtes » au-dessus du titre, et un bandeau rouge « Joyeuses fêtes » croise le bandeau des films ;
@@ -52,6 +52,7 @@ Les personnes qui ont réglé leur appareil pour réduire les animations voient 
 - La liste des identifiants est dans `images/NOMS-DES-FICHIERS.csv`. La colonne « dossier » dit où ranger chaque fichier. `wanda`, `vision` et `groot` existent deux fois, pour une série et pour un personnage : c’est le dossier qui les distingue.
 - Taille conseillée : 480 × 720 pixels, au format `.jpg`. À l’écran, une affiche fait au plus 186 pixels de large : une image plus grande marche, mais ralentit le site.
 - Si une image manque, l’affiche typographique reste.
+- L’ouverture animée fait défiler 17 affiches, en copies légères rangées dans `images/ouverture/`. Si tu changes l’affiche de l’un de ces films, sa copie doit être refaite : la commande est dans `CLAUDE.md`.
 - Sur le site en ligne, une nouvelle image apparaît quelques minutes après l’envoi sur GitHub.
 
 Tu es responsable des images que tu ajoutes. Les affiches et les photos officielles sont protégées par le droit d’auteur.

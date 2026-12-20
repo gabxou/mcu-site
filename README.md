@@ -33,7 +33,7 @@ Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fê
 - un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête et sur l’icône de l’onglet (`favicon-noel.svg`), et il tombe sur l’emblème de l’ouverture ;
 - une guirlande lumineuse pend sous l’en-tête ;
 - la lumière verte du haut prend un reflet doré, et une lueur rouge monte en bas à gauche ;
-- l’accueil affiche « Joyeuses fêtes » au-dessus du titre, et un bandeau rouge « Joyeuses fêtes » croise le bandeau des films ;
+- l’accueil affiche « Joyeuses fêtes » au-dessus du titre ;
 - la barre de la page Avancée devient un sucre d’orge.
 
 Il s’éteint tout seul le 2 janvier à minuit, à l’heure de chaque visiteur : tu n’as rien à faire.

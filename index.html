@@ -29,12 +29,12 @@ try{(function(){var f=/[?&]noel=([01])/.exec(location.search),t=Date.now(),on=f?
 <style>
 /* ---------- Polices ---------- */
 /* Texte et titres : la police du système (SF Pro sur Mac et iPhone, Segoe UI sur Windows, Roboto sur Android), rien à charger.
-   Logo, affiches typographiques, bandeau qui défile et ouverture : Archivo variable (graisse 100 à 900, largeur 62 % à 125 %),
+   Logo, grands titres, affiches typographiques et ouverture : Archivo variable (graisse 100 à 900, largeur 62 % à 125 %),
    hébergée avec le site : aucune requête vers Google. Fichier latin de Google Fonts, licence SIL Open Font License (fonts/LICENCE.txt). */
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ---------- Jetons ---------- */
 /* Refonte du 17 décembre 2026 : un site classique et sobre, à la manière d’Apple (barre fine, grands titres, sections
-   aérées, pied de page simple), avec des touches de Ciao Kombucha (ouverture, titres lettre par lettre, bandeau incliné).
+   aérées, pied de page simple), avec des touches de Ciao Kombucha (ouverture, titres lettre par lettre).
    Couleurs du site gardées : noir teinté de vert, vert « Doomsday » pour l’accent, or pour les étoiles et le point du logo. */
 :root{
   color-scheme:dark;
@@ -234,13 +234,16 @@ main{overflow-x:clip}
 /* ---------- Accueil ---------- */
 /* Le haut de page : le titre, deux liens, et un éventail d’affiches centré sur le prochain film à voir. */
 .hero{position:relative;z-index:1;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(26px,5vh,60px)}
+/* Le bas du haut de page s’efface en fondu : les affiches de la roulette n’y sont pas coupées net. --w, la largeur
+   d’une affiche, est posée ici pour que le fondu suive leur taille ; la roulette en hérite. */
+.hero{--w:clamp(132px,15vw,212px);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--w)*.42),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--w)*.42),transparent)}
 .hero-in{display:flex;flex-direction:column;align-items:center;width:100%}
 .hero-t{font-family:var(--head);font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:1;font-weight:700;letter-spacing:-.05em;text-wrap:balance}
 .hero-cta{margin-top:clamp(20px,2.6vw,30px)}
 /* La roulette : toutes les affiches sur un arc qui tourne en boucle, centrée au départ sur le prochain film à voir.
    Le script place chaque affiche (--k : son écart avec le milieu, --a : la valeur absolue) ; seules les plus proches
-   se voient. Les affiches dépassent du bas du haut de page : on en voit les quatre cinquièmes. */
-.fan{--w:clamp(132px,15vw,212px);--vis:3;--sp:66%;position:relative;flex:none;width:100%;height:calc(var(--w)*1.2);margin-top:clamp(40px,4.4vw,58px);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:none}
+   se voient. Les affiches dépassent du bas du haut de page, qui s’efface en fondu : on en voit les quatre cinquièmes. */
+.fan{--vis:3;--sp:66%;position:relative;flex:none;width:100%;height:calc(var(--w)*1.2);margin-top:clamp(40px,4.4vw,58px);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:none}
 .fan.is-grab{cursor:grabbing}
 .fan-c{--k:0;--a:0;position:absolute;left:calc(50% - var(--w)/2);bottom:calc(var(--w)*-.3);width:var(--w);padding:0;border:0;background:none;border-radius:18px;cursor:inherit;transform-origin:50% 140%;transform:translateX(calc(var(--k)*var(--sp))) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5.5deg)) scale(calc(1 - var(--a)*.045));opacity:clamp(0,calc(var(--vis) + .7 - var(--a)),1)}
 .fan-c.is-far{visibility:hidden}
@@ -266,28 +269,19 @@ button.fan-tag:hover{background:rgba(36,48,42,.94)}
 .fan-next{right:max(var(--gut),calc(50% - var(--w)*2.95))}
 @media (hover:none){.fan-a{display:none}}
 @media (max-width:640px){
-  .fan{--w:34vw;--vis:2;--sp:58%}
+  .hero{--w:34vw}
+  .fan{--vis:2;--sp:58%}
   .fan-c{transform:translateX(calc(var(--k)*var(--sp))) translateY(calc(var(--a)*var(--a)*2.4%)) rotate(calc(var(--k)*5deg)) scale(calc(1 - var(--a)*.05))}
 }
-/* Le bandeau incliné qui fait défiler les titres dans l’ordre, à la manière de Ciao Kombucha. À Noël, un bandeau rouge le croise. */
-.ribbons{position:relative;z-index:4;height:0}
-.ribbon{position:absolute;left:-6vw;right:-6vw;top:0;overflow:hidden;background:var(--accent);color:var(--ink);transform:translateY(-50%) rotate(-2.4deg);box-shadow:0 22px 50px -24px rgba(0,0,0,.9)}
-.ribbon.r2{display:none;background:#D91F31;color:#fff;transform:translateY(-50%) rotate(2deg)}
-.noel .ribbon.r2{display:block}
-.rb-t{display:flex;width:max-content;animation:marq var(--dur,160s) linear infinite}
-.r2 .rb-t{animation-direction:reverse}
-.rb-t span{flex:none;padding:.5em 0 .44em;font-family:var(--display);font-size:clamp(.98rem,1.9vw,1.55rem);line-height:1;font-weight:900;font-stretch:112%;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
-.rb-t span::after{content:"\2022";display:inline-block;margin:0 .85em;opacity:.55}
-@keyframes marq{to{transform:translateX(-50%)}}
 /* Messages sur le compte, en bandeau centré sous le haut de page. */
-#notice{display:grid;gap:10px;margin-top:clamp(42px,5vw,62px)}
+#notice{display:grid;gap:10px;margin-top:clamp(18px,2.4vw,34px)}
 #notice:empty{display:none}
 .note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:14px 20px;border-radius:20px;background:var(--panel);color:var(--tx2);font-size:.94rem;text-align:center}
 .note label{color:var(--tx)}
 .note-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .note input{min-width:0;width:15em;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2)}
-/* Après le bandeau : « En salle », une section ouverte, puis « À suivre », une carte arrondie de la largeur de l’en-tête. */
-.tiles{display:grid;margin-top:clamp(46px,5.6vw,72px)}
+/* Sous la roulette : « En salle », une section ouverte, puis « À suivre », une carte arrondie de la largeur de l’en-tête. */
+.tiles{display:grid;margin-top:clamp(18px,2.4vw,34px)}
 #notice:not(:empty) + .tiles{margin-top:16px}
 .tile-x{position:relative;isolation:isolate;overflow:hidden;width:calc(min(var(--maxw),100%) - 2*var(--gut) + 28px);margin:0 auto;border-radius:clamp(26px,2.8vw,36px);border:1px solid var(--line);background:var(--bg2);box-shadow:var(--sh1)}
 .tile-x > .wrap{max-width:none;padding:0 clamp(22px,4vw,56px)}
@@ -780,8 +774,8 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 /* ---------- Thème de Noël ---------- */
 /* Du 26 novembre 2026 au 1er janvier 2027 inclus : classe noel sur <html>, posée par le petit script du <head>.
    Neige derrière le contenu, bonnet rouge sur l’anneau du logo, guirlande sous la barre du haut, un reflet doré et une
-   braise rouge dans la lumière verte, « Joyeuses fêtes » au-dessus du titre de l’accueil, un bandeau rouge qui croise le
-   bandeau vert, barre d’Avancée en sucre d’orge. Hors de ces dates, le site reste tel quel. */
+   braise rouge dans la lumière verte, « Joyeuses fêtes » au-dessus du titre de l’accueil, barre d’Avancée
+   en sucre d’orge. Hors de ces dates, le site reste tel quel. */
 .neige,.hat,.fetes{display:none}
 .noel{
   --snow1:radial-gradient(circle at 23px 41px,#fff 1px,transparent 1.8px),radial-gradient(circle at 97px 12px,#fff .8px,transparent 1.6px),radial-gradient(circle at 151px 88px,#fff 1.1px,transparent 1.9px),radial-gradient(circle at 229px 57px,#fff .9px,transparent 1.7px),radial-gradient(circle at 61px 163px,#fff .9px,transparent 1.7px),radial-gradient(circle at 187px 201px,#fff 1.2px,transparent 2px),radial-gradient(circle at 262px 149px,#fff .8px,transparent 1.6px),radial-gradient(circle at 119px 251px,#fff 1px,transparent 1.8px),radial-gradient(circle at 17px 276px,#fff .8px,transparent 1.6px),radial-gradient(circle at 243px 284px,#fff 1.1px,transparent 1.9px);
@@ -874,10 +868,6 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
         <div class="cta hero-cta"><a class="lnk" href="#tout">Voir la chronologie</a><a class="lnk" href="#classement">Faire ma tier list</a></div>
       </div>
       <div class="fan" id="fan" tabindex="0" role="group" aria-roledescription="roulette" aria-label="Les films" aria-describedby="fan-help"></div>
-    </div>
-    <div class="ribbons" aria-hidden="true">
-      <div class="ribbon r2"><div class="rb-t" id="rb-noel"></div></div>
-      <div class="ribbon"><div class="rb-t" id="rb-films"></div></div>
     </div>
     <div class="wrap" id="notice"></div>
     <!-- Le film en salle, en section ouverte, puis le prochain film à voir, en carte arrondie. -->
@@ -2155,15 +2145,6 @@ function fanWire(){
   });
   const m = window.matchMedia ? matchMedia('(max-width:640px)') : null;
   if (m && m.addEventListener) m.addEventListener('change', fanPaint);
-}
-/* Le bandeau incliné : les titres des films, dans l’ordre, en boucle. À Noël, un bandeau rouge le croise. */
-function buildRibbons(){
-  const films = FILMS.map(f => `<span>${h(f.t)}</span>`).join(''), fetes = '<span>Joyeuses fêtes</span>'.repeat(12);
-  const a = $('#rb-films'), b = $('#rb-noel');
-  a.innerHTML = films + films;
-  a.style.setProperty('--dur', FILMS.length * 5 + 's');
-  b.innerHTML = fetes + fetes;
-  b.style.setProperty('--dur', '70s');
 }
 function buildRail(){
   let i = 0;
@@ -3971,7 +3952,6 @@ loadLocal();
 try{ if (localStorage.getItem('marathon.view') === 'grid') S.fview = 'grid'; }catch(e){}
 setTimeout(() => { S.stripAuto = false; }, 2600);
 buildRail();
-buildRibbons();
 fanWire();
 spotWire();
 $$('.hero-t, .ph h1').forEach(splitTitle);

@@ -30,7 +30,7 @@ Pour refaire les deux images après un changement de dessin, lance `python3 outi
 
 Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fêtes :
 - de la neige tombe derrière le contenu, sur toutes les pages, et dans l’ouverture animée ;
-- un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête et sur l’icône de l’onglet (`favicon-noel.svg`), et il tombe sur l’emblème de l’ouverture ;
+- un bonnet de Noël est posé sur l’anneau du logo, dans l’en-tête et sur l’icône de l’onglet (`favicon-noel.svg`) ;
 - une guirlande lumineuse pend sous l’en-tête ;
 - la lumière verte du haut prend un reflet doré, et une lueur rouge monte en bas à gauche ;
 - l’accueil affiche « Joyeuses fêtes » au-dessus du titre ;
@@ -56,6 +56,12 @@ Les personnes qui ont réglé leur appareil pour réduire les animations voient 
 - Sur le site en ligne, une nouvelle image apparaît quelques minutes après l’envoi sur GitHub.
 
 Tu es responsable des images que tu ajoutes. Les affiches et les photos officielles sont protégées par le droit d’auteur.
+
+## Liens Disney+
+
+Chaque fiche de titre a un bouton « Regarder sur Disney+ », qui ouvre sa page sur Disney+ France dans un nouvel onglet. Les adresses sont dans `index.html`, dans la liste `DPLUS`, vérifiées une à une le 21 décembre 2026.
+
+Avengers: Doomsday, Secret Wars et Spider-Man: Brand New Day n’ont pas encore de bouton, puisqu’ils ne sont pas sur Disney+. Quand l’un d’eux arrive, demande à Claude Code d’ajouter son lien.
 
 ## Cookies
 

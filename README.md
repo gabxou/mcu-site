@@ -34,7 +34,7 @@ Du 26 novembre 2026 au 1er janvier 2027 inclus, le site s’habille pour les fê
 - une guirlande lumineuse pend sous l’en-tête ;
 - la lumière verte du haut prend un reflet doré, et une lueur rouge monte en bas à gauche ;
 - l’accueil affiche « Joyeuses fêtes » au-dessus du titre ;
-- la barre de la page Avancée devient un sucre d’orge.
+- la barre de la page Avancée et celle du quiz deviennent un sucre d’orge.
 
 Il s’éteint tout seul le 2 janvier à minuit, à l’heure de chaque visiteur : tu n’as rien à faire.
 
@@ -63,11 +63,23 @@ Chaque fiche de titre a un bouton « Regarder sur Disney+ », qui ouvre sa page 
 
 Avengers: Doomsday, Secret Wars et Spider-Man: Brand New Day n’ont pas encore de bouton, puisqu’ils ne sont pas sur Disney+. Quand l’un d’eux arrive, demande à Claude Code d’ajouter son lien.
 
+## Pages cachées
+
+Deux pages s’ouvrent quand on a vu tous les films sortis (les séries ne comptent pas) : **Répliques**, avec les phrases et les scènes connues et leurs vidéos, et **Quiz**, dix questions tirées au sort. Un message de félicitations l’annonce, une fois par appareil.
+
+- Le lien caché est le point doré, au centre du grand anneau de l’accueil. Avant la fin, il mène à une page fermée qui dit combien de films il reste.
+- Pour voir le message et les deux pages sans tout cocher : https://mcuclassement.fr/?fin=1
+- C’est un jeu : quelqu’un qui coche tous les films sans les avoir vus y entre aussi.
+
+Les vidéos sont des liens vers les chaînes YouTube de Marvel, qui s’ouvrent dans un nouvel onglet. Si l’une d’elles disparaît, demande à Claude Code de la remplacer.
+
+Pour ajouter une phrase, dicte-la à Claude Code telle qu’elle est dite dans le film. Les dialogues sont protégés par le droit d’auteur : n’en mets que quelques-unes, courtes.
+
 ## Cookies
 
 Le site n’a pas besoin de bandeau cookies. Il range dans le navigateur seulement ce que le visiteur demande : ses notes, ses réglages d’affichage et, s’il a un compte, sa connexion. La CNIL dispense ces usages de consentement, et les CGU les expliquent aux visiteurs.
 
-Un visiteur sans compte ne contacte aucun autre service que l’hébergeur : la police est dans le dossier `fonts`, et le service de comptes n’est chargé que sur la page Compte ou pour un visiteur connecté. Seule exception : quand il envoie un message de contact, ce message passe par Formspree. Il n’y a pas de cookie pour autant.
+Un visiteur sans compte ne contacte aucun autre service que l’hébergeur : la police est dans le dossier `fonts`, et le service de comptes n’est chargé que sur la page Compte ou pour un visiteur connecté. Seule exception : quand il envoie un message de contact, ce message passe par Formspree. Il n’y a pas de cookie pour autant. Les liens vers Disney+ et YouTube ne chargent rien avant le clic.
 
 Il faudra un bandeau, avec un bouton « Tout refuser » aussi simple que « Tout accepter », si tu ajoutes un jour des statistiques de visites, de la publicité, des vidéos YouTube intégrées ou des boutons de réseaux sociaux.
 

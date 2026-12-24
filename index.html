@@ -320,7 +320,13 @@ button.fan-tag:hover{background:rgba(36,48,42,.94)}
 /* « Ton marathon » : le logo en grand, quatre chiffres, puis la frise (une barre par film). */
 .mara{text-align:center}
 .mara-g{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(30px,5.6vw,90px);max-width:1020px;margin:clamp(26px,3.4vw,46px) auto 0;text-align:left}
-.mara-ring{width:clamp(160px,20vw,250px);aspect-ratio:1}
+.mara-ring{position:relative;width:clamp(160px,20vw,250px);aspect-ratio:1}
+/* Le point doré est un lien caché : rien ne l’annonce, sauf le curseur. Une fois les pages ouvertes, il luit doucement. */
+.mara-dot{position:absolute;z-index:1;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.ov-dot{fill:var(--gold);transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease)}
+.mara-dot:hover + svg .ov-dot,.mara-dot:focus-visible + svg .ov-dot{transform:scale(1.16)}
+.mara-ring.is-open .ov-dot{animation:dotGlow 2.8s ease-in-out infinite}
+@keyframes dotGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,197,61,.35))}50%{filter:drop-shadow(0 0 12px rgba(255,197,61,.95))}}
 .mara-ring svg{display:block;width:100%;height:100%;overflow:visible}
 .ov-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:13}
 .ov-arc{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;stroke-dasharray:0 100;filter:drop-shadow(0 0 14px rgba(63,213,140,.45));transition:stroke-dasharray 1.6s var(--ease) .2s}
@@ -601,6 +607,109 @@ a.wiki:hover,a.wiki:focus-visible{text-decoration-color:currentColor}
 .avc-s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--tx3);font-size:.8rem}
 .avc-c{color:var(--tx2);font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 
+/* ---------- Fin du marathon : page fermée, Répliques, Quiz, message ---------- */
+.lock-b{display:grid;justify-items:center;gap:clamp(26px,3.4vw,40px);padding-bottom:clamp(20px,4vw,60px)}
+.lock-ring{display:block;width:clamp(170px,22vw,240px);aspect-ratio:1;overflow:visible}
+.lock-dot{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:.55}
+.ph p strong.big{color:var(--gold)}
+/* Les répliques : une grande carte par phrase, teintée par l’affiche du film. */
+.rqs{display:grid;gap:clamp(16px,2vw,24px)}
+.rq{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(26px,2.8vw,36px);border:1px solid var(--line);background:#0A120E;box-shadow:var(--sh1)}
+.rq::before{content:"";position:absolute;inset:-25%;z-index:-2;background:var(--art,none) center/cover;filter:blur(70px) saturate(1.6);opacity:.5}
+.rq::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,10,9,.92),rgba(7,10,9,.74) 55%,rgba(7,10,9,.55))}
+.rq-in{display:grid;grid-template-columns:clamp(120px,15vw,196px) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(24px,3.4vw,46px)}
+.rq .cover{border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -26px #000}
+.rq-q{margin:10px 0 0;font-family:var(--head);font-size:clamp(1.9rem,4.5vw,3.7rem);line-height:1.05;font-weight:700;letter-spacing:-.042em;text-wrap:balance;overflow-wrap:break-word;background:linear-gradient(180deg,#FFFFFF 30%,#A6EEC9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rq-w{margin-top:12px;font-weight:600}
+.rq-s{margin-top:10px;max-width:58ch;color:var(--tx2);line-height:1.52}
+.rq-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.rq-a .btn svg,.sc-a svg{width:15px;height:15px;flex:none;opacity:.75}
+.rq-a .btn svg{margin-right:-3px}
+.rq-d{color:var(--tx3);font-size:.88rem}
+/* Les scènes : une carte par moment, dans l’ordre de l’histoire. Toute la carte mène à la vidéo. */
+.scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,1.5vw,18px);margin:0;padding:0;list-style:none}
+.scs > li,.scs > li > .rv{display:grid}
+.sc{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;padding:18px;border-radius:26px;background:var(--panel);box-shadow:var(--sh1)}
+.sc .cover{border-radius:12px;transition:transform .35s var(--ease)}
+.sc-b{display:flex;flex-direction:column;align-items:flex-start;min-width:0;height:100%}
+.sc-f{color:var(--accent);font-size:.82rem;font-weight:600;line-height:1.3}
+.sc-t{margin-top:4px;font-family:var(--head);font-size:1.2rem;font-weight:650;line-height:1.18;letter-spacing:-.024em;text-wrap:balance}
+.sc-w{margin-top:3px;color:var(--tx3);font-size:.85rem;line-height:1.35}
+.sc-s{margin-top:9px;color:var(--tx2);font-size:.93rem;line-height:1.45}
+.sc-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:auto;padding-top:14px;font-size:.92rem}
+.sc-a{display:inline-flex;align-items:center;gap:6px;color:var(--link);font-weight:600;text-decoration:none}
+.sc-a::after{content:"";position:absolute;inset:0;border-radius:26px}
+.sc-a:focus-visible{outline:none}
+.sc-a:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.sc-d{color:var(--tx3);font-size:.84rem}
+@media (hover:hover){
+  .sc{transition:transform .35s var(--ease),background .2s}
+  .sc:hover{background:var(--panel2);transform:translateY(-4px)}
+  .sc:hover .cover{transform:scale(1.03)}
+  .sc:hover .sc-a{text-decoration:underline;text-underline-offset:.2em}
+}
+.fin-more{display:grid;justify-items:center;gap:14px;text-align:center}
+.fin-more .btn{margin-top:8px}
+@media (max-width:600px){
+  .rq-in{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 20px 24px}
+  .rq .cover{width:104px}
+  .rq::after{background:linear-gradient(180deg,rgba(7,10,9,.62),rgba(7,10,9,.9))}
+  .sc{grid-template-columns:78px minmax(0,1fr);gap:14px;padding:14px;border-radius:22px}
+  .sc-a::after{border-radius:22px}
+}
+/* Le quiz : une question à la fois, dans une grande carte. Juste : vert. Raté : gris, avec une croix (le rouge reste à Noël). */
+.qz{max-width:760px;margin:0 auto}
+.qz-c{padding:clamp(22px,3.4vw,42px);border-radius:clamp(26px,2.8vw,36px);border:1px solid var(--line);background:var(--panel);box-shadow:var(--sh2)}
+.qz-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--tx3);font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums}
+.qz .meter{height:8px;margin-top:12px}
+.qz-q{margin-top:clamp(22px,3vw,34px);font-family:var(--head);font-size:clamp(1.55rem,3.5vw,2.4rem);line-height:1.12;font-weight:650;letter-spacing:-.034em;text-wrap:balance}
+.qz-q:focus{outline:none}
+.nb{white-space:nowrap}
+.qz-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(20px,2.6vw,30px)}
+.qz-b{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:12px 20px;border:0;border-radius:20px;background:var(--panel3);box-shadow:var(--raise);color:var(--tx);font-weight:600;line-height:1.25;text-align:left;cursor:pointer;transition:background .2s,transform .25s var(--ease),opacity .3s,box-shadow .2s}
+.qz-b svg{width:20px;height:20px;flex:none}
+.qz-b:not([aria-disabled]):hover{background:#31403A;transform:translateY(-2px)}
+.qz-b:not([aria-disabled]):active{transform:scale(.985)}
+.qz-b[aria-disabled]{cursor:default;opacity:.45}
+.qz-b.is-ok{opacity:1;background:var(--accent);color:var(--ink);box-shadow:0 14px 34px -18px rgba(63,213,140,.8)}
+.qz-b.is-no{opacity:1;background:none;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--tx2)}
+.qz-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;min-height:84px;margin-top:clamp(18px,2.4vw,26px)}
+.qz-n{flex:1 1 280px;min-width:0;color:var(--tx2);line-height:1.45}
+.qz-n strong{display:block;color:var(--tx);font-weight:650}
+.qz-w{display:block;margin-top:4px;color:var(--accent);font-size:.88rem;font-weight:600}
+.qz-end{display:grid;justify-items:center;text-align:center}
+.qz-r{position:relative;display:grid;place-items:center;width:clamp(180px,24vw,230px);aspect-ratio:1}
+.qz-r svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.qz-r .ov-track,.qz-r .ov-arc{stroke-width:9}
+.qz-r b{font-family:var(--head);font-size:clamp(3rem,7vw,4.2rem);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.qz-r small{color:var(--tx3);font-size:.4em;letter-spacing:-.01em}
+.qz-end .h-big{margin-top:24px;font-size:clamp(1.9rem,4.4vw,3rem)}
+.qz-end .lead{margin-top:10px;max-width:40ch}
+.qz-end .cta{margin-top:26px;gap:12px}
+@media (max-width:560px){.qz-a{grid-template-columns:minmax(0,1fr);gap:10px}.qz-b{min-height:54px;border-radius:18px}.qz-f .btn{width:100%}}
+.qz-f .btn{scroll-margin-bottom:calc(var(--dockh) + 44px + env(safe-area-inset-bottom,0px))}
+/* Le message de fin : l’anneau se referme, le point doré s’allume et envoie des étincelles. */
+.sheet.fin{width:min(620px,100%);padding:clamp(30px,5vw,54px) clamp(22px,5vw,54px) clamp(26px,4vw,42px);text-align:center;display:grid;justify-items:center}
+.sheet.fin:focus{outline:none}
+.fin-x{position:absolute;top:16px;right:16px;z-index:2}
+.fin-r{position:relative;width:clamp(150px,34vw,196px);aspect-ratio:1;margin-bottom:clamp(20px,3vw,30px)}
+.fin-r svg{display:block;width:100%;height:100%;overflow:visible}
+.fin-r .ov-arc{stroke-dasharray:100 100;animation:finArc 1.35s cubic-bezier(.5,0,.15,1) backwards .15s}
+.fin-r .ov-dot{filter:drop-shadow(0 0 10px rgba(255,197,61,.8));animation:finDot .8s cubic-bezier(.2,1.6,.4,1) backwards 1.35s}
+.fin-w{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,213,110,.75);opacity:0;animation:finWave 1.3s ease-out 1.45s}
+.fin-w + .fin-w{animation-delay:1.65s;border-color:rgba(63,213,140,.6)}
+.fin-s{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);opacity:0;animation:finSpark 1.5s cubic-bezier(.08,.75,.25,1) calc(1.42s + var(--d))}
+.fin-r::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,213,110,.5),rgba(255,197,61,.12) 45%,transparent);opacity:0;pointer-events:none;animation:finFlash 1.4s ease-out 1.38s}
+@keyframes finArc{from{stroke-dasharray:0 100}}
+@keyframes finDot{from{transform:scale(0)}}
+@keyframes finWave{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.75)}}
+@keyframes finSpark{from{opacity:1;transform:rotate(var(--a)) translateY(-14px) scale(1.2)}60%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(var(--r)) scale(.25)}}
+@keyframes finFlash{0%{opacity:0;transform:scale(.3)}22%{opacity:1}to{opacity:0;transform:scale(1.15)}}
+.fin .h-big{margin-top:8px;font-size:clamp(2.1rem,6vw,3.4rem)}
+.fin .lead{margin-top:14px;max-width:42ch;text-wrap:balance}
+.fin .cta{margin-top:26px;gap:12px}
+.fin-n{margin-top:22px;max-width:44ch;color:var(--tx3);font-size:.9rem;line-height:1.45;text-wrap:balance}
+
 /* ---------- Fiche ---------- */
 /* Une grande fenêtre arrondie ; en haut, l’affiche du film, très floutée, colore le fond. */
 #sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top,0px)) 18px max(18px,env(safe-area-inset-bottom,0px))}
@@ -737,7 +846,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .lift:hover .cover,.lift:hover .mono,.tile:hover .cover,.fi:hover,.avc:hover,.row:hover,.char:hover{transform:none}
+  .lift:hover .cover,.lift:hover .mono,.tile:hover .cover,.fi:hover,.avc:hover,.row:hover,.char:hover,.sc:hover,.sc:hover .cover,.qz-b:hover{transform:none!important}
 }
 </style>
 </head>
@@ -789,7 +898,7 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
     <section class="sec mara wrap" data-reveal aria-labelledby="mara-h">
       <h2 class="h-sec rv" id="mara-h">Ton marathon. <span id="mara-sub"></span></h2>
       <div class="mara-g rv">
-        <div class="mara-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="ov-track" cx="60" cy="60" r="48"/><circle class="ov-arc" id="ov-arc" cx="60" cy="60" r="48" pathLength="100" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="12" fill="#FFC53D"/></svg></div>
+        <div class="mara-ring" id="mara-ring"><!-- Le point doré est un lien caché vers les pages de fin de marathon (voir FIN dans le script). --><a class="mara-dot" href="#repliques" aria-label="Le point doré : une page cachée"></a><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ov-track" cx="60" cy="60" r="48"/><circle class="ov-arc" id="ov-arc" cx="60" cy="60" r="48" pathLength="100" transform="rotate(-90 60 60)"/><circle class="ov-dot" cx="60" cy="60" r="12"/></svg></div>
         <dl class="mara-stats" id="ov-stats"></dl>
       </div>
       <div class="railwrap rv">
@@ -865,6 +974,39 @@ textarea{display:block;width:100%;height:auto;min-height:104px;resize:vertical;m
       <p id="avis-lede"></p>
     </header>
     <div id="avis"></div>
+  </section>
+
+  <!-- Pages cachées, demandées par le propriétaire le 24 décembre 2026 : elles s’ouvrent quand tous les films sortis sont vus.
+       Aucun menu n’y mène ; on y entre par le message de fin ou par le point doré de l’accueil (voir FIN dans le script).
+       #lock, la page fermée, passe de l’une à l’autre selon l’adresse demandée. -->
+  <section class="view wrap" id="v-repliques" hidden>
+    <div class="lock" id="lock" hidden>
+      <header class="ph">
+        <h1>Page cachée</h1>
+        <p id="lock-p"></p>
+      </header>
+      <div class="lock-b">
+        <svg class="lock-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ov-track" cx="60" cy="60" r="48"/><circle class="ov-arc" id="lock-arc" cx="60" cy="60" r="48" pathLength="100" transform="rotate(-90 60 60)"/><circle class="lock-dot" cx="60" cy="60" r="11"/></svg>
+        <div class="cta" id="lock-cta"></div>
+      </div>
+    </div>
+    <div data-open hidden>
+      <header class="ph">
+        <h1>Répliques</h1>
+        <p>Les phrases et les scènes que tout le monde connaît.</p>
+      </header>
+      <div id="rq-page"></div>
+    </div>
+  </section>
+
+  <section class="view wrap" id="v-quiz" hidden>
+    <div data-open hidden>
+      <header class="ph">
+        <h1>Quiz</h1>
+        <p>Dix questions sur les films, tirées au sort à chaque partie.</p>
+      </header>
+      <div class="qz" id="qz-page"></div>
+    </div>
   </section>
 
   <section class="view wrap" id="v-cgu" hidden>
@@ -2525,6 +2667,7 @@ function renderOverview(){
   const rest = rel.length - seen;
   $('#mara-sub').textContent = !rest ? 'Tout est vu.' : !seen ? 'Tout reste à voir.' : `Encore ${rest} film${rest > 1 ? 's' : ''} à voir.`;
   $('#ov-arc').style.strokeDasharray = `${pct} 100`;
+  $('#mara-ring').classList.toggle('is-open', finOpen());
   const item = (dt, dd, p) => `<div><dt>${dt}</dt><dd class="n">${dd}</dd><dd>${p}</dd></div>`;
   $('#ov-stats').innerHTML =
       item('Films vus', `${seen}<small>/${rel.length}</small>`, !rest ? 'Le marathon est fini' : `${pct} % du marathon`)
@@ -2838,7 +2981,7 @@ function drawSheet(){
   const el = $('#sheet');
   const s = S.sheet;
   if (!s){ el.hidden = true; el.innerHTML = ''; document.body.classList.remove('is-locked'); renderPlacebar(); return; }
-  el.innerHTML = s.type === 'char' ? charSheet(CH.find(c => c.id === s.id)) : titleSheet(byId.get(s.id));
+  el.innerHTML = s.type === 'fin' ? finSheet() : s.type === 'char' ? charSheet(CH.find(c => c.id === s.id)) : titleSheet(byId.get(s.id));
   el.hidden = false;
   document.body.classList.add('is-locked');
   renderPlacebar();
@@ -2849,7 +2992,7 @@ function drawSheet(){
     if (ta) ta.addEventListener('input', () => { $('#sh-save').disabled = ta.value.trim() === ((rev(s.id) || {}).c || ''); });
   }
   paintSave();
-  const x = $('#sh-x');
+  const x = $(s.type === 'fin' ? '#fin' : '#sh-x');
   if (x) x.focus({preventScroll:true});
 }
 /* Met à jour les images de la fiche ouverte sans toucher au texte en cours de saisie. */
@@ -2861,6 +3004,8 @@ function repaintSheetArt(){
     if (el) el.innerHTML = coverHTML(x, {n: (s.ctx !== 'all' && x.k === 'film') ? x.fn : x.n});
     const sh = $('#sheet .sheet');
     if (sh) sh.style.setProperty('--art', artBg(s.id));
+  } else if (s.type === 'fin'){
+    $('#fin').style.setProperty('--art', finArt());
   } else {
     const c = CH.find(k => k.id === s.id), m = $('.char-top .mono'), a = $('#sh-apps');
     if (m) m.outerHTML = monoHTML(c);
@@ -2948,6 +3093,8 @@ function closeSheet(){
   drawSheet();
   render();
   if (saved) toast('Avis enregistré');
+  /* Le message de fin vient de s’ouvrir à la place de la fiche : il garde le focus, et le rendra en se fermant. */
+  if (S.sheet) return;
   const f = S.lastFocus ? $(S.lastFocus) : null;
   S.lastFocus = null;
   if (f) f.focus({preventScroll:true});
@@ -3134,6 +3281,249 @@ function renderContact(){
   setHTML($('#contact-admin'), html, 'admin');
 }
 
+/* ---------- Fin du marathon : deux pages cachées ---------- */
+/* « Répliques » (#repliques) et « Quiz » (#quiz), demandées par le propriétaire le 24 décembre 2026. Elles s’ouvrent quand
+   tous les films sortis sont vus, cochés ou notés ; les séries ne comptent pas. Un message l’annonce une fois par appareil
+   (marathon.fin), et les pages restent ensuite ouvertes ici, même quand un nouveau film sort. C’est un jeu, pas une
+   protection. ?fin=1 dans l’adresse montre le message et ouvre les pages sans rien cocher ni rien retenir. */
+const FINK = 'marathon.fin';
+const FIN = {told:false, shown:false, ready:false, force:/[?&]fin=1/.test(location.search)};
+try{ FIN.told = !!localStorage.getItem(FINK); }catch(e){}
+const finLeft = () => rankable().filter(f => !isSeen(f.id)).length;
+const finOpen = () => FIN.force || FIN.told || !finLeft();
+/* Le message attend la fin de l’ouverture et la fermeture de la fiche : la personne finit d’abord d’écrire son avis. */
+function finCheck(){
+  if (!FIN.ready || S.sheet || (FIN.force ? FIN.shown : FIN.told || finLeft())) return;
+  FIN.shown = true;
+  if (!FIN.force){ FIN.told = true; try{ localStorage.setItem(FINK, String(Date.now())); }catch(e){} }
+  S.sheet = {type:'fin'};
+  if (!S.lastFocus) S.lastFocus = '.mara-dot';
+  drawSheet();
+  /* Le point doré de l’accueil s’allume derrière le message. */
+  $('#mara-ring').classList.add('is-open');
+}
+const finArt = () => artBg(rankable().slice(-1)[0].id);
+const ringHTML = (cls, dot, pct) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 120 120" aria-hidden="true"><circle class="ov-track" cx="60" cy="60" r="48"/><circle class="ov-arc"${pct == null ? '' : ` style="stroke-dasharray:${pct} 100"`} cx="60" cy="60" r="48" pathLength="100" transform="rotate(-90 60 60)"/>${dot ? '<circle class="ov-dot" cx="60" cy="60" r="12"/>' : ''}</svg>`;
+function finSheet(){
+  const rel = rankable();
+  /* Quand l’anneau s’est refermé, une gerbe d’étincelles part du point doré : or et vert, de tailles et de portées différentes. */
+  const sparks = Array.from({length:34}, (_, i) => `<i class="fin-s" style="--a:${Math.round(i * 137.5) % 360}deg;--r:-${[148, 112, 188, 130, 166, 206][i % 6]}px;--z:${[7, 5, 9, 6, 11][i % 5]}px;--d:${(i % 7) * 28}ms;--c:${i % 3 ? '#FFD56E' : '#3FD58C'}"></i>`).join('');
+  return `<div class="scrim" data-act="close"></div>
+  <article class="sheet fin" id="fin" tabindex="-1" style="--art:${h(finArt())}" role="dialog" aria-modal="true" aria-labelledby="fin-t" aria-describedby="fin-d">
+    <button class="ib fin-x" data-act="close" aria-label="Fermer">${ICON.x}</button>
+    <div class="fin-r" aria-hidden="true">${ringHTML('', true)}<i class="fin-w"></i><i class="fin-w"></i>${sparks}</div>
+    <p class="eyebrow">Marathon terminé</p>
+    <h2 class="h-big" id="fin-t">Tu as vu les ${rel.length} films.</h2>
+    <p class="lead" id="fin-d">Félicitations. Deux pages cachées viennent de s’ouvrir pour toi\u00a0: les répliques, avec leurs scènes en vidéo, et un quiz sur les films.</p>
+    <div class="cta"><a class="btn primary" href="#repliques" data-act="fin-go">Voir les répliques</a><a class="btn" href="#quiz" data-act="fin-go">Faire le quiz</a></div>
+    <p class="fin-n">Pour y revenir, touche le point doré au centre de l’anneau, sur l’accueil.</p>
+  </article>`;
+}
+/* Avant la fin, les deux adresses montrent la même page fermée, avec ce qu’il reste à voir. */
+function finGate(v){
+  const sec = $('#v-' + v), lock = $('#lock'), open = finOpen();
+  $('[data-open]', sec).hidden = !open;
+  if (open){ if (sec.contains(lock)) lock.hidden = true; return true; }
+  if (!sec.contains(lock)) sec.prepend(lock);
+  lock.hidden = false;
+  const n = finLeft(), all = rankable().length, next = nextUp();
+  setHTML($('#lock-p'), `Elle s’ouvre quand tu as vu tous les films. <span class="nb">${n > 1 ? `Il t’en reste <strong class="big">${n}</strong>.` : 'Il ne t’en reste qu’un.'}</span>`);
+  $('#lock-arc').style.strokeDasharray = `${Math.round((all - n) / all * 100)} 100`;
+  setHTML($('#lock-cta'), next ? `<button class="btn primary" data-act="open" data-ctx="films" data-id="${next.id}">Voir le prochain film</button><a class="btn" href="#films">Revenir à l’accueil</a>` : '');
+  return false;
+}
+
+/* Les répliques et les scènes. f : le film. w : qui parle, ou qui est dans la scène. s : le moment, raconté avec nos mots.
+   q : la phrase de la VF, seulement quand le propriétaire l’a donnée ; la scène devient alors une grande carte, en haut.
+   t : le titre de la scène, écrit pour le site. yt et d : la vidéo et sa durée en secondes, prises uniquement sur les
+   chaînes YouTube de Marvel (Marvel Entertainment et Marvel FR) ; vf : la vidéo est en français. Sans yt, parce que
+   Marvel n’a pas publié la scène, le bouton mène au film sur Disney+. Ce ne sont que des liens : ni lecteur intégré, ni
+   vignette de YouTube (voir Cookies dans CLAUDE.md). Ne recopie pas d’autres dialogues des films : ils sont protégés. */
+const SCENES = [
+  {f:'av4', w:'Morgan Stark, puis Tony', q:'Je t’aime plus que 3 fois 1000', s:'Un soir, dans la maison au bord du lac. Tony vient de comprendre comment voyager dans le temps, et sa fille ne dort pas. Il la borde, et c’est elle qui le dit. Il le lui répète à la fin du film, dans son message enregistré.'},
+  {f:'im1', l:'Iron Man, puis Avengers: Endgame', w:'Tony Stark', q:'Je suis Iron Man', s:'À la toute fin du premier Iron Man, devant les journalistes, alors qu’il devait nier. Puis à la fin d’Endgame, face à Thanos, les six Pierres à la main. La vidéo montre la deuxième fois.', yt:'yy98fTCa8SM', d:68},
+  {f:'av1', w:'Tony Stark', q:'Génie, milliardaire, playboy, philanthrope', s:'À bord de l’héliporteur du S.H.I.E.L.D., en pleine dispute. Captain America lui demande ce qu’il est sans son armure, et Tony ne réfléchit pas longtemps.', yt:'4WEPBEFj-UQ', d:22},
+
+  {f:'cap1', t:'Bucky tombe du train', w:'Captain America et Bucky', s:'1945. L’attaque du train de Zola tourne mal, et Steve voit son meilleur ami disparaître dans le ravin.', yt:'YjiKhCGyRXI', d:171},
+  {f:'cap1', l:'De First Avenger à Endgame', t:'Il peut tenir toute la journée', w:'Steve Rogers', s:'Dans une ruelle, face à Crâne rouge, face à Iron Man, puis face à lui-même. Quatre combats, la même réponse.', yt:'goms_M9LyLg', d:26},
+  {f:'im1', t:'Nick Fury attend dans le salon', w:'Tony Stark et Nick Fury', s:'Après le générique. Tony rentre chez lui, et un inconnu vient lui parler d’une équipe.', yt:'fNj7ykvewGE', d:45},
+  {f:'av1', t:'Les six Avengers en cercle', w:'Toute l’équipe', s:'New York, en pleine invasion. Banner devient Hulk, et la caméra tourne autour des héros enfin réunis.', yt:'cILXVO90DeI', d:290},
+  {f:'cap2', t:'Le jogging de Washington', w:'Captain America et Sam Wilson', s:'Les premières minutes du film. Steve double Sam, encore et encore. Sam s’en souviendra dans Endgame.', yt:'O5T8PCeFP4I', d:26},
+  {f:'cap2', t:'L’ascenseur', w:'Captain America', s:'Au siège du S.H.I.E.L.D., des agents montent à chaque étage. Steve comprend le piège et leur laisse une chance de sortir.', yt:'KYATf2A5GCQ', d:241},
+  {f:'gotg1', t:'Star-Lord a presque un plan', w:'Les Gardiens', s:'Quill demande aux autres de risquer leur vie pour Xandar, puis doit avouer où en est son plan.', yt:'ZozkJkFYDo4', d:69, vf:true},
+  {f:'gotg1', t:'Le sacrifice de Groot', w:'Groot et Rocket', s:'Le vaisseau de Ronan s’écrase. Groot entoure ses amis de ses branches, et change un mot à sa phrase.', yt:'AvWp8zUVYVs', d:182},
+  {f:'gotg1', t:'Star-Lord danse devant Ronan', w:'Star-Lord et Ronan', s:'Xandar va être détruite. Il reste à Quill une chanson et quelques secondes à gagner.', yt:'ECTkWQ-1q4c', d:64, vf:true},
+  {f:'gotg2', t:'La flèche de Yondu', w:'Yondu, Rocket et bébé Groot', s:'Mutinerie chez les Ravageurs. Yondu retrouve sa crête et se met à siffler.', yt:'21VQpp-abm4', d:161},
+  {f:'av2', t:'Qui soulèvera le marteau', w:'Les Avengers', s:'Fin de soirée à la tour. Chacun tente sa chance, et Mjolnir bouge à peine quand vient le tour de Steve.', yt:'rmlgx4Erk5c', d:80, vf:true},
+  {f:'bw', t:'La veste de Yelena', w:'Yelena et Natasha', s:'En voiture. Yelena présente le premier vêtement qu’elle s’est acheté, et surtout ses poches.', yt:'KjytG5-Lx7w', d:82},
+  {f:'ds1', t:'Strange négocie avec Dormammu', w:'Doctor Strange', s:'Il meurt, revient et recommence. La boucle temporelle enferme Dormammu autant que lui.', yt:'DCrFkaZL254', d:239},
+  {f:'thor3', t:'Thor retrouve un collègue', w:'Thor et Hulk', s:'L’arène de Sakaar. Thor s’attend au pire, reconnaît son adversaire et saute de joie. Hulk, beaucoup moins.', yt:'mLPIcEp_Ugg', d:41, vf:true},
+  {f:'av3', t:'Trois questions sur Gamora', w:'Star-Lord, Iron Man et Drax', s:'Sur Titan, Gardiens et Avengers se prennent pour des ennemis. Chacun crie sa question, et celle de Drax n’aide personne.', yt:'DgGxMLZVjxo', d:87},
+  {f:'av3', t:'Le claquement de doigts', w:'Thor et Thanos', s:'Au Wakanda, la hache de Thor touche Thanos en pleine poitrine. Il lui reste un geste à faire.', yt:'8BLyXCJis_I', d:184},
+  {f:'av4', t:'Captain America contre lui-même', w:'Steve Rogers, deux fois', s:'New York, 2012. Le Steve d’Endgame tombe sur celui d’Avengers, qui le prend pour Loki.', yt:'sfsMq3DWZHg', d:119},
+  {f:'av4', t:'Captain America soulève Mjolnir', w:'Captain America, Thor et Thanos', s:'Thor est à terre. Le marteau s’envole, et ce n’est pas dans sa main qu’il revient.', yt:'5v0ZA47ZL8Y', d:187},
+  {f:'av4', t:'Les portails s’ouvrent', w:'Captain America et tous les autres', s:'Steve se relève, seul face à l’armée de Thanos. Une voix dans son oreille, un cercle doré derrière lui, et tout le monde arrive.'},
+  {f:'av4', t:'Le bouclier change de mains', w:'Steve Rogers et Sam Wilson', s:'Steve devait revenir au bout de cinq secondes. Il revient âgé, assis face au lac, son bouclier avec lui.', yt:'ESdg6lXNJA4', d:209},
+  {f:'shang', t:'Le combat du bus', w:'Shang-Chi et Katy', s:'San Francisco, un trajet ordinaire. Katy découvre que son ami voiturier sait se battre.', yt:'YXV0zndSYKo', d:291},
+  {f:'bp2', t:'La colère de Ramonda', w:'La reine Ramonda et Okoye', s:'Shuri a disparu. Devant le trône, la reine retire son rang à Okoye.', yt:'tO-2aKB5GK4', d:155},
+  {f:'bolts', t:'Les Thunderbolts* protègent Bob', w:'Bob, Yelena et les autres', s:'Bob affronte le Vide, et chaque coup l’y enfonce un peu plus. Les autres viennent le retenir.', yt:'N3hpS8Jhgh8', d:291},
+  {f:'ff', t:'Franklin naît dans l’espace', w:'Les 4 Fantastiques', s:'Leur vaisseau fuit Galactus. Sue accouche à bord, en apesanteur.', yt:'5m4CHmA93XI', d:225}
+];
+const fmtS = n => n < 60 ? `${n}\u00a0secondes` : `${Math.floor(n / 60)}\u00a0min\u00a0${pad(n % 60)}`;
+function renderReps(){
+  if (!finGate('repliques')) return;
+  /* La page ne dépend que des affiches : elle n’est redessinée que si elles changent. */
+  const el = $('#rq-page'), sig = JSON.stringify(D.art.t) + artBad.size;
+  if (el.__sig === sig) return;
+  el.__sig = sig;
+  const link = (x, cls, label) => {
+    const name = x.q || x.t;
+    return `<a class="${cls}" href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener noreferrer" aria-label="${label} : ${h(name)}, ${fmtS(x.d)}, ${x.vf ? 'en français' : 'en anglais'}, sur YouTube, dans un nouvel onglet">${label}${ICON.out}</a>`;
+  };
+  const lang = x => x.vf ? 'en français' : 'en anglais';
+  const dplus = (f, cls) => dplusHTML(f).replace(/^<p class="watch">|<\/p>$/g, '').replace('btn sm', cls);
+  const quote = (x, i) => {
+    const f = byId.get(x.f), k = 'rq-' + i;
+    const act = x.yt ? link(x, 'btn primary', 'Voir la scène') + `<span class="rq-d">${fmtS(x.d)}, ${lang(x)}, sur YouTube</span>`
+      : dplus(f, 'btn primary') + `<span class="rq-d">Marvel n’a pas publié cette scène à part : elle se regarde dans le film.</span>`;
+    return `<article class="rq${rvIn(k)}"${rvAt(k)} style="--art:${h(artBg(f.id))}"><div class="rq-in"><div class="rv">${coverHTML(f, {num:false, seen:false})}</div>`
+      + `<div class="rv"><p class="eyebrow">${h(x.l || f.t)}</p><h2 class="rq-q">«\u00a0${h(x.q)}\u00a0»</h2><p class="rq-w">${h(x.w)}</p><p class="rq-s">${h(x.s)}</p><p class="rq-a">${act}</p></div></div></article>`;
+  };
+  const scene = (x, i) => {
+    const f = byId.get(x.f), k = 'sc-' + i;
+    const act = x.yt ? link(x, 'sc-a', 'Voir la vidéo') + `<span class="sc-d">${fmtS(x.d)}, ${lang(x)}</span>`
+      : dplus(f, 'sc-a') + `<span class="sc-d">dans le film</span>`;
+    return `<li class="${rvIn(k).trim()}"${rvAt(k)}><div class="rv" style="--d:${(i % 3) * 80}ms"><article class="sc">${coverHTML(f, {num:false, seen:false, mini:true})}`
+      + `<div class="sc-b"><p class="sc-f">${h(x.l || f.t)}</p><h3 class="sc-t">${h(x.t)}</h3><p class="sc-w">${h(x.w)}</p><p class="sc-s">${h(x.s)}</p>`
+      + `<p class="sc-l">${act}</p></div></article></div></li>`;
+  };
+  /* Une scène ajoutée se range toute seule, à la place de son film. */
+  const scenes = SCENES.filter(x => !x.q).sort((a, b) => byId.get(a.f).fn - byId.get(b.f).fn);
+  el.innerHTML = `<div class="rqs">${SCENES.filter(x => x.q).map(quote).join('')}</div>`
+    + `<section class="sec"><div class="sec-h"><h2 class="h-sec">Les grandes scènes. <span>Dans l’ordre de l’histoire.</span></h2></div><ul class="scs">${scenes.map(scene).join('')}</ul></section>`
+    + `<section class="sec fin-more${rvIn('rq-fin')}"${rvAt('rq-fin')}><h2 class="h-sec rv">Et maintenant, le quiz.</h2><p class="lead rv">Dix questions sur les films que tu as vus.</p><div class="rv"><a class="btn primary" href="#quiz">Faire le quiz</a></div></section>`
+    + `<p class="foot">Les vidéos viennent des chaînes YouTube de Marvel et s’ouvrent dans un nouvel onglet.</p>`;
+}
+
+/* Le quiz. Chaque ligne : le film, la question, quatre réponses (la bonne en premier, elles sont mélangées à l’affichage),
+   puis l’explication. Réponses vérifiées le 24 décembre 2026, surtout sur fr.wikipedia.org. Une partie tire huit questions,
+   au plus une par film, et en ajoute deux faites avec les données du site : l’ordre de l’histoire et les dates de sortie. */
+const QUIZ = [
+  ['cap1', 'Qui fournit à Steve Rogers son bouclier rond ?', ['Howard Stark', 'Abraham Erskine', 'Peggy Carter', 'Le colonel Phillips'], 'Howard est le père de Tony. Le bouclier est en vibranium.'],
+  ['cap1', 'Que fait Steve quand une grenade roule vers les soldats, à l’entraînement ?', ['Il se couche dessus', 'Il la renvoie', 'Il court se cacher', 'Il appelle Peggy Carter'], 'La grenade était à blanc, mais lui ne le savait pas.'],
+  ['cm', 'Comment Nick Fury perd-il son œil ?', ['Un coup de griffe de Goose', 'Un éclat de grenade', 'Un tir de Skrull', 'Un accident de voiture'], 'Goose ressemble à un chat. C’est un Flerken.'],
+  ['im1', 'Où Tony Stark fabrique-t-il sa première armure ?', ['Prisonnier, en Afghanistan', 'Dans son atelier de Malibu', 'Dans un labo du S.H.I.E.L.D.', 'Dans la tour Stark'], 'Ho Yinsen, prisonnier comme lui, l’aide à la construire.'],
+  ['im2', 'Avec quelle arme Ivan Vanko attaque-t-il Tony à Monaco ?', ['Des fouets électriques', 'Un arc', 'Un marteau', 'Un lance-flammes'], 'Ils tirent leur énergie d’un réacteur, comme l’armure de Tony.'],
+  ['thor1', 'Dans quel État américain Thor est-il exilé ?', ['Le Nouveau-Mexique', 'Le Texas', 'L’Alaska', 'La Floride'], 'C’est là qu’il rencontre Jane Foster.'],
+  ['av1', 'Que mangent les Avengers après la bataille de New York ?', ['Des chawarmas', 'Des pizzas', 'Des hot-dogs', 'Des sushis'], 'En silence, dans la toute dernière scène, après le générique.'],
+  ['av1', 'Quelle mort décide les Avengers à se battre ensemble ?', ['Celle de Phil Coulson', 'Celle de Maria Hill', 'Celle d’Erik Selvig', 'Celle de Peggy Carter'], 'Loki le tue à bord de l’héliporteur.'],
+  ['thor2', 'Quelle Pierre d’Infinité est l’Éther ?', ['La Réalité', 'Le Pouvoir', 'L’Âme', 'L’Esprit'], 'C’est la seule que l’on voit d’abord sous forme liquide.'],
+  ['im3', 'Qui est vraiment Trevor Slattery ?', ['Un acteur', 'Un scientifique', 'Un agent d’HYDRA', 'Le frère d’Aldrich Killian'], 'On le paie pour jouer le Mandarin.'],
+  ['cap2', 'Quelle organisation se cache à l’intérieur du S.H.I.E.L.D. ?', ['HYDRA', 'L’A.I.M.', 'La Chambre rouge', 'Les Dix Anneaux'], 'Arnim Zola l’y a fait renaître après la guerre.'],
+  ['cap2', 'Combien d’héliporteurs compte le projet Insight ?', ['Trois', 'Un', 'Deux', 'Six'], 'Steve et ses alliés doivent les arrêter tous les trois.'],
+  ['gotg1', 'Que vole Peter Quill sur la planète Morag ?', ['L’Orbe', 'Le Tesseract', 'L’Éther', 'Le sceptre de Loki'], 'Elle renferme la Pierre du Pouvoir.'],
+  ['gotg1', 'Qui a enregistré la cassette que Peter Quill écoute sans arrêt ?', ['Sa mère', 'Son père', 'Yondu', 'Lui, enfant'], 'Il ouvre la deuxième à la toute fin du film.'],
+  ['gotg2', 'Qui est le père de Peter Quill ?', ['Ego', 'Yondu', 'Thanos', 'Stakar Ogord'], 'Une planète vivante, qui se montre sous une forme humaine.'],
+  ['gotg2', 'Comment Yondu dirige-t-il sa flèche ?', ['En sifflant', 'Avec un gant', 'Avec une manette', 'En claquant des doigts'], 'Sa crête fait le lien avec elle.'],
+  ['av2', 'Dans L’Ère d’Ultron, qui soulève le marteau de Thor sans le moindre effort ?', ['Vision', 'Hulk', 'Iron Man', 'Wanda Maximoff'], 'Ce geste suffit à convaincre les Avengers.'],
+  ['av2', 'Qui Pietro Maximoff sauve-t-il en mourant ?', ['Hawkeye et un enfant', 'Sa sœur Wanda', 'Captain America', 'Black Widow'], 'Il se place devant les tirs d’Ultron, en Sokovie.'],
+  ['ant1', 'Qui portait le costume d’Ant-Man avant Scott Lang ?', ['Hank Pym', 'Howard Stark', 'Darren Cross', 'Bill Foster'], 'Il a aussi inventé la particule qui fait rétrécir.'],
+  ['cap3', 'Dans Civil War, dans quel aéroport les deux camps s’affrontent-ils ?', ['Leipzig', 'Berlin', 'Vienne', 'Bucarest'], 'Captain America y cherche un moyen de rejoindre la Sibérie.'],
+  ['cap3', 'Qui a tué les parents de Tony Stark ?', ['Bucky, contrôlé par HYDRA', 'Obadiah Stane', 'Ivan Vanko', 'Helmut Zemo'], 'Tony l’apprend en Sibérie, et Steve le savait.'],
+  ['dp1', 'Pourquoi Wade Wilson accepte-t-il l’expérience ?', ['Il a un cancer', 'Il a des dettes', 'Il veut se venger', 'Il perd la vue'], 'On lui promet de le guérir. Le reste n’était pas prévu.'],
+  ['bw', 'Dans quel État américain la fausse famille de Natasha vivait-elle ?', ['L’Ohio', 'Le Kansas', 'La Californie', 'Le Maine'], 'Une couverture d’espions, au milieu des années 1990.'],
+  ['bp1', 'Quel métal fait la puissance du Wakanda ?', ['Le vibranium', 'L’adamantium', 'L’uru', 'Le titane'], 'Il est arrivé avec une météorite.'],
+  ['bp1', 'Quel lien de famille unit Killmonger et T’Challa ?', ['Ils sont cousins', 'Ils sont demi-frères', 'Ils sont beaux-frères', 'Aucun'], 'Le père de Killmonger était le frère du roi T’Chaka.'],
+  ['sm1', 'Que découvre Peter en allant chercher Liz pour le bal ?', ['Le Vautour est son père', 'Elle connaît son secret', 'Elle part avec Ned', 'Elle travaille pour Tony Stark'], 'Adrian Toomes comprend aussi qui est Peter, dans la voiture.'],
+  ['ds1', 'Quel était le métier de Stephen Strange ?', ['Neurochirurgien', 'Avocat', 'Physicien', 'Psychiatre'], 'Un accident de voiture lui abîme les mains.'],
+  ['ds1', 'Quelle Pierre d’Infinité se cache dans l’Œil d’Agamotto ?', ['Le Temps', 'L’Espace', 'L’Esprit', 'La Réalité'], 'Strange s’en sert contre Dormammu.'],
+  ['thor3', 'Qui détruit le marteau de Thor ?', ['Hela', 'Hulk', 'Surtur', 'Loki'], 'D’une seule main, dès leur première rencontre.'],
+  ['thor3', 'Quelle blessure Hela inflige-t-elle à Thor ?', ['Il perd un œil', 'Il perd un bras', 'Il perd la voix', 'Il perd une oreille'], 'Comme son père, Odin, avant lui.'],
+  ['ant2', 'Qui est coincée dans le royaume quantique depuis 1987 ?', ['Janet van Dyne', 'Hope van Dyne', 'Ava Starr', 'Cassie Lang'], 'Hank Pym va lui-même la chercher.'],
+  ['dp2', 'Qu’arrive-t-il à presque toute la X-Force ?', ['Elle meurt en parachute', 'Elle rejoint Cable', 'Elle finit en prison', 'Elle quitte Deadpool'], 'Le vent était trop fort. Domino, elle, a de la chance.'],
+  ['av3', 'Sur Titan, combien de futurs Doctor Strange regarde-t-il ?', ['14\u00a0000\u00a0605', '1\u00a0000\u00a0605', '4\u00a0000\u00a0605', '14\u00a0605'], 'Un seul finit bien.'],
+  ['av3', 'De quoi est fait le manche de la hache de Thor ?', ['D’un bras de Groot', 'D’un os de dragon', 'De vibranium', 'D’une branche d’Yggdrasil'], 'Groot le coupe lui-même, dans la forge de Nidavellir.'],
+  ['av3', 'Sur quelle planète se trouve la Pierre de l’Âme ?', ['Vormir', 'Titan', 'Morag', 'Xandar'], 'Crâne rouge en garde l’entrée.'],
+  ['av4', 'Combien de temps Scott Lang croit-il avoir passé dans le royaume quantique ?', ['Cinq heures', 'Cinq minutes', 'Cinq jours', 'Cinq mois'], 'Dehors, cinq ans ont passé.'],
+  ['av4', 'Comment s’appelle la fille de Tony et Pepper ?', ['Morgan', 'Maria', 'Cassie', 'Lila'], 'Cassie est la fille de Scott Lang, et Lila celle de Clint Barton.'],
+  ['shang', 'Comment s’appelle le village caché de la mère de Shang-Chi ?', ['Ta Lo', 'Kamar-Taj', 'K’un-Lun', 'Talokan'], 'Il garde une porte que personne ne doit ouvrir.'],
+  ['sm2', 'Comment Mysterio fabrique-t-il ses monstres ?', ['Des drones et des hologrammes', 'Un sort de magie', 'Une Pierre d’Infinité', 'De la nanotechnologie'], 'Quentin Beck est un ancien employé de Tony Stark.'],
+  ['eternals', 'Qui dort au centre de la Terre ?', ['Tiamut, un Céleste', 'Arishem, un Céleste', 'Dormammu', 'Surtur'], 'Son réveil détruirait la planète.'],
+  ['sm3', 'Que demande Peter à Doctor Strange, au départ ?', ['Que tout le monde oublie son secret', 'De remonter le temps', 'De ramener Tony Stark', 'De lui retirer ses pouvoirs'], 'Il interrompt le sort plusieurs fois, et tout déraille.'],
+  ['ds2', 'Quel est le pouvoir d’America Chavez ?', ['Ouvrir des portes entre les univers', 'Voyager dans le temps', 'Lire dans les pensées', 'Devenir invisible'], 'C’est ce que Wanda veut lui prendre.'],
+  ['bp2', 'Comment s’appelle le royaume de Namor ?', ['Talokan', 'Atlantis', 'Ta Lo', 'Sakaar'], 'Dans les comics, c’est Atlantis.'],
+  ['thor4', 'Que gagne celui qui atteint Éternité ?', ['Un vœu', 'L’immortalité', 'Le trône d’Asgard', 'Une armée'], 'Gorr veut s’en servir pour tuer tous les dieux.'],
+  ['ant3', 'Qui se cache sous le masque de MODOK ?', ['Darren Cross', 'Sonny Burch', 'Scott Lang', 'Ultron'], 'L’adversaire du premier Ant-Man, récupéré par Kang.'],
+  ['gotg3', 'Qui a fait de Rocket ce qu’il est ?', ['Le Maître de l’évolution', 'Le Collectionneur', 'Thanos', 'Ego'], 'Il cherche à fabriquer une société parfaite.'],
+  ['marvels', 'Dans The Marvels, que se passe-t-il quand les trois héroïnes utilisent leurs pouvoirs en même temps ?', ['Elles échangent leurs places', 'Elles fusionnent', 'Elles perdent la mémoire', 'Elles deviennent invisibles'], 'Carol, Monica et Kamala finissent par s’en servir au combat.'],
+  ['dpw', 'Quelle organisation vient chercher Deadpool ?', ['Le TVA', 'Le S.H.I.E.L.D.', 'HYDRA', 'Les X-Men'], 'Le Tribunal des variations anachroniques, vu aussi dans la série Loki.'],
+  ['cap4', 'En quoi le président Ross se transforme-t-il ?', ['En Hulk rouge', 'En Abomination', 'En Skrull', 'En Super-Soldat'], 'En pleine conférence de presse, à la Maison-Blanche.'],
+  ['bolts', 'Sous quel nom Valentina présente-t-elle les Thunderbolts à la presse ?', ['Les Nouveaux Avengers', 'La X-Force', 'Les Champions', 'Les Dix Anneaux'], 'D’où l’astérisque du titre.'],
+  ['ff', 'Que demande Galactus pour épargner la Terre ?', ['L’enfant de Sue et Reed', 'Le surf d’argent', 'Une autre planète', 'La reddition de Reed'], 'Franklin n’est pas encore né quand il le réclame.']
+];
+const QZN = 10;
+/* Un mot à trait d’union, comme « fabrique-t-il » ou « Spider-Man », n’est jamais coupé en deux. */
+const nbHyph = t => h(t).replace(/[^\s<>]+-[^\s<>]+/g, '<span class="nb">$&</span>');
+const QZ = {list:null, run:0, i:0, pick:-1, ok:0};
+function mix(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function quizAuto(){
+  /* L’ordre de l’histoire : deux films qui se suivent, sans ceux que le propriétaire a placés à la main (note). */
+  const ok = f => isOut(f) && !f.note;
+  const a = mix(FILMS.filter((f, i) => ok(f) && FILMS[i + 1] && ok(FILMS[i + 1])))[0], b = FILMS[FILMS.indexOf(a) + 1];
+  const near = mix(FILMS.filter(f => ok(f) && f !== a && f !== b && Math.abs(f.fn - a.fn) <= 6)).slice(0, 3);
+  /* Les sorties : quatre films, quatre années différentes. */
+  const four = [];
+  mix(rankable()).forEach(f => { if (four.length < 4 && !four.some(x => x.y === f.y)) four.push(f); });
+  four.sort((x, y) => x.y - y.y);
+  return [
+    ['', `Dans l’ordre de l’histoire, quel film vient juste après ${a.t} ?`, [b, ...near].map(f => f.t), 'C’est l’ordre officiel de Marvel, celui de l’accueil.'],
+    ['', 'Lequel de ces films est sorti en premier au cinéma ?', four.map(f => f.t), `${four[0].t} est sorti en ${four[0].y}.`]
+  ];
+}
+function quizNew(){
+  const by = new Map();
+  mix(QUIZ).forEach(q => { if (!by.has(q[0])) by.set(q[0], q); });
+  const list = Array.from(by.values()).slice(0, QZN - 2).concat(quizAuto());
+  QZ.list = mix(list).map(([f, q, a, n]) => ({f, q, n, good:a[0], a:mix(a)}));
+  QZ.run++; QZ.i = 0; QZ.pick = -1; QZ.ok = 0;
+}
+function quizEndHTML(){
+  const n = QZ.list.length, k = QZ.ok, miss = n - k;
+  const [t, p] = k === n ? ['Sans faute.', 'Tu connais les films par cœur.']
+    : k >= n * .7 ? ['Très bon score.', `Il te manque ${miss} réponse${miss > 1 ? 's' : ''} pour le sans-faute.`]
+    : k >= n * .4 ? ['La moitié, à peu près.', 'Rejoue : les questions changent à chaque partie.']
+    : ['Un deuxième marathon ?', 'Rejoue : les questions changent à chaque partie.'];
+  return `<div class="qz-c qz-end"><div class="qz-r" role="img" aria-label="${k} bonne${k > 1 ? 's' : ''} réponse${k > 1 ? 's' : ''} sur ${n}">${ringHTML('', false, Math.round(k / n * 100))}<b aria-hidden="true">${k}<small>/${n}</small></b></div>`
+    + `<h2 class="h-big qz-q" id="qz-q" tabindex="-1">${t}</h2><p class="lead">${p}</p><div class="cta"><button class="btn primary" data-act="quiz-new">Rejouer</button><a class="btn" href="#repliques">Voir les répliques</a></div></div>`;
+}
+function renderQuiz(){
+  if (!finGate('quiz')) return;
+  if (!QZ.list) quizNew();
+  /* Un avis qui arrive redessine la page active : la question en cours, elle, ne bouge pas. */
+  const el = $('#qz-page'), sig = QZ.run + ':' + QZ.i;
+  if (el.__sig === sig) return;
+  el.__sig = sig;
+  const q = QZ.list[QZ.i], n = QZ.list.length;
+  el.innerHTML = !q ? quizEndHTML()
+    : `<div class="qz-c"><div class="qz-h"><span>Question ${QZ.i + 1} sur ${n}</span><span id="qz-s">${QZ.i ? `Score\u00a0: ${QZ.ok}/${QZ.i}` : ''}</span></div>`
+    + `<div class="meter" aria-hidden="true"><i style="width:${QZ.i / n * 100}%"></i></div>`
+    + `<h2 class="qz-q" id="qz-q" tabindex="-1">${nbHyph(q.q)}</h2>`
+    + `<div class="qz-a" role="group" aria-labelledby="qz-q">${q.a.map((a, i) => `<button class="qz-b" data-act="quiz-pick" data-i="${i}"><span>${nbHyph(a)}</span></button>`).join('')}</div>`
+    + `<div class="qz-f"><p class="qz-n" id="qz-n" role="status"></p><button class="btn primary" id="qz-next" data-act="quiz-next" hidden>${QZ.i + 1 < n ? 'Question suivante' : 'Voir mon score'}</button></div></div>`;
+}
+/* Après un clic, la question suivante, ou le score, prend le focus et revient à l’écran si elle en était sortie. */
+function quizFocus(){
+  const q = $('#qz-q');
+  if (!q) return;
+  q.focus({preventScroll:true});
+  const top = $('#qz-page').getBoundingClientRect().top;
+  if (top < 0) window.scrollBy({top: top - 90, behavior: mq('(prefers-reduced-motion:reduce)') ? 'auto' : 'smooth'});
+}
+
 /* ---------- Orchestration ---------- */
 /* Apparition au défilement : un bloc déjà apparu le reste quand sa page est redessinée (data-rk le désigne). */
 const REV = {io:null, seen:new Set(), obs:new Set()};
@@ -3145,7 +3535,7 @@ function observeReveal(){
   REV.obs.forEach(el => { if (!el.isConnected){ REV.io.unobserve(el); REV.obs.delete(el); } });
   $$('[data-reveal]:not(.is-in)').forEach(el => { if (!REV.obs.has(el)){ REV.obs.add(el); REV.io.observe(el); } });
 }
-const VIEWS = {films:renderFilms, tout:renderAll, classement:renderTiers, personnages:renderChars, avancee:renderAdv, compte:renderAccount, avis:renderAvis, cgu(){}, contact:renderContact};
+const VIEWS = {films:renderFilms, tout:renderAll, classement:renderTiers, personnages:renderChars, avancee:renderAdv, compte:renderAccount, avis:renderAvis, repliques:renderReps, quiz:renderQuiz, cgu(){}, contact:renderContact};
 function render(){
   if (S.drag){ S.dirty = true; return; }
   paintChrome();
@@ -3154,6 +3544,7 @@ function render(){
   if (S.sheet) refreshSheet();
   paintSave();
   observeReveal();
+  finCheck();
 }
 function route(first){
   const name = (location.hash || '').replace(/^#/, '');
@@ -3281,7 +3672,7 @@ const ACT = {
     const f = byId.get(el.dataset.id), had = document.activeElement === el;
     setRev(f.id, {s:true});
     render();
-    toast(`${f.t} : vu`);
+    if (!S.sheet) toast(`${f.t} : vu`);
     /* Au clavier, le focus passe au bouton du film suivant, pour enchaîner. */
     const b = $('#nextup [data-act="seen-next"]');
     if (had && b) b.focus({preventScroll:true});
@@ -3292,6 +3683,36 @@ const ACT = {
     setRev(id, {s: !r.s});
     syncMine(id);
   },
+  'fin-go'(el, e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const to = el.getAttribute('href');
+    closeSheet();
+    location.hash = to;
+  },
+  'quiz-pick'(el){
+    const q = QZ.list && QZ.list[QZ.i];
+    if (!q || QZ.pick >= 0) return;
+    QZ.pick = +el.dataset.i;
+    const ok = q.a[QZ.pick] === q.good;
+    if (ok) QZ.ok++;
+    $$('#qz-page .qz-b').forEach((b, i) => {
+      const good = q.a[i] === q.good, mine = i === QZ.pick;
+      b.setAttribute('aria-disabled', 'true');
+      b.classList.toggle('is-ok', good);
+      b.classList.toggle('is-no', !good && mine);
+      if (good || mine) b.insertAdjacentHTML('beforeend', good ? ICON.check : ICON.x);
+    });
+    $('#qz-n').innerHTML = `<strong>${ok ? 'Bonne réponse.' : `Raté. La réponse : ${h(q.good)}.`}</strong> ${h(q.n)}${q.f ? ` <span class="qz-w">${h(byId.get(q.f).t)}</span>` : ''}`;
+    $('#qz-page .meter i').style.width = (QZ.i + 1) / QZ.list.length * 100 + '%';
+    $('#qz-s').textContent = `Score\u00a0: ${QZ.ok}/${QZ.i + 1}`;
+    const nx = $('#qz-next');
+    nx.hidden = false;
+    nx.focus({preventScroll:true});
+    nx.scrollIntoView({block:'nearest', behavior: mq('(prefers-reduced-motion:reduce)') ? 'auto' : 'smooth'});
+  },
+  'quiz-next'(){ if (QZ.pick < 0) return; QZ.i++; QZ.pick = -1; renderQuiz(); quizFocus(); },
+  'quiz-new'(){ quizNew(); renderQuiz(); quizFocus(); },
   'clear-rate'(){ const id = S.sheet.id; setRev(id, {r:0}); syncMine(id); toast('Note effacée'); },
   'save-comment'(){ if (flushComment()){ $('#sh-save').disabled = true; toast('Commentaire enregistré'); } },
   gstars(el){ S.gridStars = el.dataset.v; renderGridBar(); renderGrid(); },
@@ -3753,6 +4174,8 @@ function heroIn(){
   const fan = $('#fan');
   fan.classList.add('is-on', 'is-deal');
   setTimeout(() => fan.classList.remove('is-deal'), 2400);
+  /* Tout est déjà vu en arrivant : le message de fin passe une fois l’accueil en place. */
+  setTimeout(() => { FIN.ready = true; finCheck(); }, 1100);
 }
 /* Ouverture, à la manière d’un film : les affiches défilent de plus en plus vite et virent au vert ; la dernière, le film
    en salle, se pose et avance vers l’écran, et tout s’efface sur le site. Environ 2,5 s, une fois par session ; un clic
